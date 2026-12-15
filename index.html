@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trivial viajero</title>
+<meta name="claude:search" content="Juego de preguntas para dos viajeros que compiten a lo largo del día, cada uno desde su móvil. La partida recorre países: en cada uno los dos responden las mismas tres preguntas sobre sus monumentos e historia, y quien acierte más se lleva el sello de ese país, dibujado con su monumento más famoso (Coliseo, torre Eiffel, Taj Mahal, pirámides…). Gana quien tenga más sellos en su pasaporte. La partida viaja dentro del enlace que los jugadores se mandan por WhatsApp, sin cuentas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: two travellers competing over a day, bright and playful
+   IDEA a passport that fills with postage stamps, one per country
+   PICTURE each country's stamp drawn with its most famous monument
+   COLOUR cobalt sea ground, white cards, each stamp in its own ink, cream paper
+   TYPE Barlow Condensed display + Barlow text
+   LAYOUT laptop: passport | stage | passport, travel diary below; phone: passports side by side, stage, diary */
+:root{color-scheme:light dark;--bg:light-dark(#1d3fbf,#0b1852);--card:light-dark(#ffffff,#131c3f);--ink:light-dark(#0d1838,#eef2ff);--muted:light-dark(#4a5578,#a9b3d6);--line:light-dark(#d9def0,#2b3767);--soft:light-dark(#f1f4fc,#1a2550);--sun:#ffc824;--ok:#17a05d;--ko:#e0344b;--dark:#0d1838;--paper:#fff8ec}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px max(4vw,16px) 6px;color:#fff;max-width:1240px;margin:0 auto}
+.top h1{font-size:clamp(32px,5vw,48px)}
+.top p{margin:2px 0 0;color:#cfd8ff}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ghost{background:transparent;color:#fff;border:2px solid #ffffff99;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600}
+.ghost:hover{background:#ffffff1f}
+.ghost.sel{background:#fff;color:var(--dark);border-color:#fff}
+.sync{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px);color:#cfd8ff;font-size:14px}
+.sync b{color:#fff;font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:12px max(4vw,16px) 20px;display:grid;grid-template-columns:250px minmax(0,1fr) 250px;gap:20px;align-items:start}
+.pp{background:var(--card);border-radius:18px;padding:16px;border:3px solid transparent}
+.pp.on{border-color:var(--sun)}
+.pp .lab{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:6px}
+.pp .tag{background:var(--sun);color:var(--dark);border-radius:999px;padding:1px 10px;font-weight:600;white-space:nowrap}
+.pp h2{font-size:28px;margin:4px 0 0;overflow-wrap:anywhere}
+.pp .sc{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700;color:var(--muted)}
+.pp .sc b{font-size:56px;color:var(--ink);line-height:1;margin-right:6px}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.slot{aspect-ratio:5/6;border:2px dashed var(--line);border-radius:6px}
+.slots svg{width:100%;height:auto;display:block}
+.slots .won:nth-child(3n+1) svg{transform:rotate(-4deg)}.slots .won:nth-child(3n+2) svg{transform:rotate(3deg)}.slots .won:nth-child(3n) svg{transform:rotate(-1.5deg)}
+.stage{background:var(--card);border-radius:22px;padding:clamp(18px,3vw,32px);min-height:460px;display:flex;flex-direction:column}
+.who{font-size:clamp(28px,4vw,40px);text-align:center;text-wrap:balance}
+.sub{color:var(--muted);text-align:center;margin:6px 0 0;text-wrap:pretty}
+.btn{background:var(--dark);color:#fff;border:0;border-radius:999px;padding:12px 26px;min-height:48px;font-weight:600;font-size:17px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+:root:not([data-theme=light]) .btn{background:light-dark(var(--dark),var(--sun));color:light-dark(#fff,var(--dark))}
+.btn.alt{background:var(--soft);color:var(--ink)}
+.btn.wa,:root:not([data-theme=light]) .btn.wa{background:#1c8f4e;color:#fff}
+.btn:hover{filter:brightness(1.15)}
+.ribbon{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:calc(-1*clamp(18px,3vw,32px)) calc(-1*clamp(18px,3vw,32px)) 18px;padding:12px clamp(18px,3vw,32px);border-radius:22px 22px 0 0;color:var(--paper);font-weight:600}
+.ribbon .big{font-size:28px}
+.dots{display:flex;gap:6px}.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--paper)}.dots i.f{background:var(--paper)}
+.q{font-size:clamp(24px,3.2vw,34px);margin:4px 0 18px;text-wrap:balance}
+.note{background:var(--sun);color:var(--dark);border-radius:12px;padding:8px 14px;font-weight:600;margin:0 0 14px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;background:var(--soft);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:12px 14px;min-height:64px;font-size:18px;font-weight:500}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt kbd{font:600 15px Barlow,sans-serif;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--card);border:2px solid var(--line);flex:none}
+.opt:disabled{cursor:default}
+.opt.x{opacity:.45}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+.opt.ko{background:var(--ko);border-color:var(--ko);color:#fff;opacity:1}
+.res{margin-top:18px;display:grid;gap:12px}
+.res h3{font-size:30px}
+.fact{background:var(--soft);border-radius:14px;padding:12px 16px}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:auto;padding-top:18px}
+.bigstamp{width:min(200px,50vw);margin:16px auto 4px}
+.bigstamp svg{width:100%;height:auto;display:block;transform:rotate(-4deg)}
+.duo{display:flex;justify-content:center;gap:12px}.duo .bigstamp{width:min(150px,36vw);margin:16px 0 4px}
+.score{display:flex;justify-content:center;gap:28px;margin-top:10px;font-size:18px}
+.score b{font-family:"Barlow Condensed",sans-serif;font-size:44px;display:block;text-align:center;line-height:1}
+form{display:grid;gap:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input[type=text],select{font:16px Barlow,sans-serif;padding:11px 12px;border-radius:10px;border:2px solid var(--line);background:var(--soft);color:var(--ink);min-height:46px}
+.rules{margin:0;padding-left:20px;color:var(--muted)}
+.tbl{width:100%;border-collapse:collapse;margin-top:16px;font-size:16px}
+.tbl th,.tbl td{padding:8px;border-bottom:1px solid var(--line);text-align:right}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td{font-variant-numeric:tabular-nums}
+.logbox{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 24px}
+.log{background:var(--card);border-radius:18px;padding:16px 20px}
+.log h3{font-size:26px;margin-bottom:10px}
+.entry{border-top:1px solid var(--line);padding:10px 0}
+.entry:first-of-type{border-top:0}
+.entry summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}
+.entry summary::-webkit-details-marker{display:none}
+.entry summary svg{width:42px;height:auto;flex:none}
+.entry summary span{flex:1}
+.entry summary small{color:var(--muted)}
+.entry ol{margin:10px 0 0;padding-left:22px;display:grid;gap:8px}
+.okt{color:var(--ok);font-weight:600}.kot{color:var(--ko);font-weight:600}
+.empty{color:var(--muted);margin:0}
+.foot{color:#cfd8ff;text-align:center;font-size:14px;padding:0 16px 24px;max-width:760px;margin:0 auto}
+@media(max-width:860px){.wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stage{grid-column:1/-1;order:-1;min-height:0}.pp{padding:12px}.pp h2{font-size:22px}.pp .sc b{font-size:40px}.slots{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}}
+@media(max-width:560px){.opts,.two{grid-template-columns:minmax(0,1fr)}.opt{min-height:54px;font-size:17px}.slots{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div><h1>Trivial viajero</h1><p>Tres preguntas por país. Quien gane, se lleva el sello.</p></div>
+  <div class="tools"><span id="meBox" class="tools"></span><button class="ghost" id="reset" type="button">Nueva partida</button></div>
+</header>
+<p class="sync" id="sync"></p>
+<main class="wrap">
+  <section class="pp" id="p0"></section>
+  <section class="stage" id="stage" aria-live="polite"></section>
+  <section class="pp" id="p1"></section>
+</main>
+<section class="logbox"><div class="log" id="log"></div></section>
+<p class="foot">Todos los datos se han contrastado con fuentes como Britannica, la UNESCO o las webs oficiales de cada monumento.</p>
+<script>
+{
+// Cada país: nombre, color del sello, dibujo del sello y preguntas [pregunta, correcta, mal, mal, mal, dato]
+const W=[
+{k:'it',n:'Italia',c:'#b8492a',m:'Coliseo',q:[
+['¿Qué emperador inauguró el Coliseo de Roma en el año 80?','Tito','Nerón','Augusto','Trajano','Las obras las empezó su padre, Vespasiano, hacia los años 70-72.'],
+['¿Por qué está inclinada la Torre de Pisa?','Por el terreno blando bajo sus cimientos','Por un terremoto del siglo XIX','Porque se diseñó inclinada','Por un bombardeo en la Segunda Guerra Mundial','Las obras empezaron en 1173 y la torre ya se inclinaba al terminar el tercer piso.'],
+['¿Quién diseñó la gran cúpula de la catedral de Florencia?','Filippo Brunelleschi','Miguel Ángel','Gian Lorenzo Bernini','Leonardo da Vinci','Se construyó entre 1420 y 1436 y sigue siendo la mayor cúpula de ladrillo del mundo.'],
+['¿Qué volcán sepultó Pompeya en el año 79?','Vesubio','Etna','Estrómboli','Vulcano','La ceniza la conservó tan bien que hoy se pueden recorrer sus calles, casas y frescos.'],
+['¿De qué ciudad italiana era el viajero Marco Polo?','Venecia','Génova','Florencia','Nápoles','Dictó el relato de sus viajes por Asia mientras estaba preso en Génova.']]},
+{k:'es',n:'España',c:'#b3263a',m:'Sagrada Familia',q:[
+['¿Qué arquitecto dirigió la Sagrada Familia desde 1883 hasta su muerte en 1926?','Antoni Gaudí','Lluís Domènech i Montaner','Josep Puig i Cadafalch','Santiago Calatrava','Las obras empezaron en 1882 con otro arquitecto; Gaudí se hizo cargo al año siguiente.'],
+['¿En qué ciudad está la mezquita que Abderramán I empezó a construir en el año 785 y que hoy es catedral?','Córdoba','Sevilla','Granada','Toledo','Pasó a ser catedral tras la conquista cristiana de la ciudad en 1236.'],
+['¿Qué dinastía construyó la Alhambra de Granada?','Nazarí','Omeya','Almohade','Almorávide','Muhammad I, fundador de la dinastía nazarí, empezó la Alhambra en 1238. Los nazaríes reinaron en Granada hasta 1492.'],
+['¿Qué tiene de especial la construcción del acueducto de Segovia?','Sus piedras se sostienen sin argamasa','Es todo de ladrillo','Se construyó en el siglo XV','Va por debajo de la ciudad','Se hizo con bloques de granito a finales del siglo I o principios del II.'],
+['¿Qué victoria quiso conmemorar Felipe II con el monasterio de El Escorial?','San Quintín','Lepanto','Pavía','Bailén','La batalla fue el 10 de agosto de 1557, día de San Lorenzo. Las obras duraron de 1563 a 1584.'],
+['¿En qué ciudad está la Torre de Hércules, el faro romano más antiguo que sigue funcionando?','A Coruña','Cádiz','Tarragona','Gijón','Los romanos la levantaron en el siglo I. Es Patrimonio de la Humanidad desde 2009.'],
+['¿Cuál es la montaña más alta de España?','Teide','Mulhacén','Aneto','Veleta','El Teide, en Tenerife, mide 3.715 m. El Mulhacén es el pico más alto de la Península.']]},
+{k:'fr',n:'Francia',c:'#2d4c9e',m:'Torre Eiffel',q:[
+['¿Con qué motivo se construyó la torre Eiffel?','La Exposición Universal de 1889','Los Juegos Olímpicos de 1900','La coronación de Napoleón III','El fin de la Primera Guerra Mundial','La exposición celebraba el centenario de la Revolución francesa.'],
+['¿Qué rey trasladó la corte francesa a Versalles en 1682?','Luis XIV','Luis XVI','Luis XIII','Enrique IV','Llevó allí a la nobleza y al gobierno, aunque el palacio siguió en obras durante años.'],
+['¿En qué año comenzó la Revolución francesa?','1789','1776','1799','1815','Su gran símbolo es la toma de la Bastilla, el 14 de julio de 1789.'],
+['¿Qué ingeniero francés diseñó la estructura interior de la Estatua de la Libertad, regalo de Francia a Estados Unidos?','Gustave Eiffel','Ferdinand de Lesseps','Le Corbusier','Georges-Eugène Haussmann','La estatua se inauguró en Nueva York en 1886.'],
+['¿Cuál es la montaña más alta de los Alpes?','Mont Blanc','Cervino (Matterhorn)','Monte Rosa','Eiger','Mide unos 4.800 m y está en la frontera entre Francia e Italia.']]},
+{k:'eg',n:'Egipto',c:'#b77a12',m:'Pirámides de Guiza',q:[
+['¿Para qué faraón se construyó la Gran Pirámide de Guiza?','Keops','Tutankamón','Ramsés II','Kefrén','Es la única de las siete maravillas del mundo antiguo que sigue en pie.'],
+['¿Qué templos egipcios se cortaron en bloques y se trasladaron en los años 60 para salvarlos de la presa de Asuán?','Abu Simbel','Karnak','Luxor','Edfu','Los mandó construir Ramsés II. Se reconstruyeron unos 65 m más arriba y la obra terminó en 1968.'],
+['¿Quién descifró los jeroglíficos gracias a la piedra de Rosetta?','Jean-François Champollion','Howard Carter','Napoleón Bonaparte','Heinrich Schliemann','Lo anunció en 1822. La piedra está hoy en el Museo Británico de Londres.'],
+['¿En qué año se inauguró el canal de Suez?','1869','1859','1889','1904','Las obras empezaron en 1859, dirigidas por el francés Ferdinand de Lesseps.']]},
+{k:'pe',n:'Perú',c:'#3a7a4a',m:'Machu Picchu',q:[
+['¿Qué civilización construyó Machu Picchu?','Inca','Maya','Azteca','Olmeca','Se levantó hacia 1450, probablemente como residencia del inca Pachacútec.'],
+['¿A qué altitud aproximada está Machu Picchu?','Unos 2.400 m','Unos 800 m','Unos 3.800 m','Unos 5.000 m','Está en lo alto de una montaña, sobre el valle del río Urubamba.'],
+['¿Qué río pasa a los pies de Machu Picchu?','Urubamba','Amazonas','Orinoco','Paraná','El Urubamba corre por el llamado Valle Sagrado de los incas.'],
+['¿Qué ciudad peruana fue la capital del Imperio inca?','Cusco','Lima','Arequipa','Trujillo','Fue el centro político y religioso de los incas hasta la conquista española, en el siglo XVI.'],
+['¿Con qué país comparte Perú el lago Titicaca?','Bolivia','Chile','Ecuador','Colombia','Está a unos 3.800 m de altitud, en el altiplano andino.']]},
+{k:'mx',n:'México',c:'#0f7466',m:'Chichén Itzá',q:[
+['¿Qué civilización construyó Chichén Itzá?','Maya','Azteca','Inca','Olmeca','Su pirámide principal está dedicada a Kukulkán, la serpiente emplumada.'],
+['¿Qué se ve en la pirámide de Kukulkán, en Chichén Itzá, durante los equinoccios?','La sombra de una serpiente bajando la escalera','Un rayo de sol que entra en el templo','El reflejo de la pirámide en un lago','Una luz que sale de la cima','El juego de luces y sombras en los escalones dibuja el cuerpo de la serpiente.'],
+['¿Qué pueblo puso nombre a las pirámides del Sol y de la Luna de Teotihuacán?','Los aztecas','Los mayas','Los olmecas','Los incas','Se los pusieron siglos después de que la ciudad fuera abandonada.'],
+['¿Qué ciudad actual se levanta sobre Tenochtitlan, la capital azteca?','Ciudad de México','Guadalajara','Puebla','Oaxaca','Tenochtitlan se fundó sobre una isla del lago de Texcoco.'],
+['Según el Instituto Cervantes, ¿qué parte de los hablantes nativos de español son mexicanos?','Uno de cada cuatro','Uno de cada diez','La mitad','Uno de cada veinte','México es el país con más hablantes nativos de español.']]},
+{k:'cn',n:'China',c:'#a3261c',m:'Gran Muralla',q:[
+['¿Qué dinastía construyó la mayor parte de la Gran Muralla que se conserva hoy?','Ming','Qin','Han','Tang','Los Ming (1368-1644) levantaron los tramos de ladrillo y piedra que más se visitan.'],
+['¿En qué ciudad está la Ciudad Prohibida?','Pekín','Shanghái','Cantón','Nankín','Se terminó en 1420 y vivieron en ella 24 emperadores de las dinastías Ming y Qing.'],
+['Según la ONU, ¿qué país superó a China como el más poblado del mundo en 2023?','India','Estados Unidos','Indonesia','Pakistán','La ONU estimó que el cambio se produjo en abril de 2023.'],
+['¿Cuál es la moneda de China?','Yuan','Yen','Won','Rupia','El yen es la moneda de Japón y el won, la de Corea del Sur.']]},
+{k:'in',n:'India',c:'#c4661a',m:'Taj Mahal',q:[
+['¿Qué emperador mandó construir el Taj Mahal?','Sha Jahan','Akbar','Babur','Aurangzeb','Era emperador mogol.'],
+['¿Para quién se construyó el Taj Mahal?','Como tumba de la esposa del emperador','Como palacio de verano','Como templo hindú','Como tumba de un general','Es el mausoleo de Mumtaz Mahal, esposa de Sha Jahan, muerta en 1631.'],
+['¿En qué ciudad está el Taj Mahal?','Agra','Nueva Delhi','Jaipur','Bombay','Está a orillas del río Yamuna.'],
+['¿Qué navegante portugués llegó a la India por mar, rodeando África, en 1498?','Vasco da Gama','Bartolomeu Dias','Pedro Álvares Cabral','Fernando de Magallanes','Llegó a Calicut en mayo de 1498.']]},
+{k:'gr',n:'Grecia',c:'#2565a8',m:'Partenón',q:[
+['¿A qué diosa estaba dedicado el Partenón de Atenas?','Atenea','Afrodita','Hera','Artemisa','Se construyó entre los años 447 y 438 a. C.'],
+['¿En tiempos de qué gobernante se construyó el Partenón?','Pericles','Alejandro Magno','Leónidas','Solón','Fue la gran obra de la Atenas de Pericles, en el siglo V a. C.'],
+['¿En qué año se celebraron en Atenas los primeros Juegos Olímpicos modernos?','1896','1900','1924','1876','Los impulsó el francés Pierre de Coubertin.'],
+['¿Qué formó los famosos acantilados de la isla de Santorini?','Una gran erupción volcánica','Un terremoto','Un glaciar','La erosión del viento','Son el borde de una caldera formada por una gran erupción hace unos 3.600 años.']]},
+{k:'tr',n:'Turquía',c:'#a8344a',m:'Santa Sofía',q:[
+['¿Qué emperador bizantino mandó construir Santa Sofía, en Estambul?','Justiniano I','Constantino I','Teodosio I','Basilio II','Se levantó en menos de seis años, entre 532 y 537.'],
+['¿En qué año cayó Constantinopla en manos de los otomanos?','1453','1492','1204','1571','La conquistó el sultán Mehmed II; muchos historiadores marcan ahí el fin de la Edad Media.'],
+['¿Cuál es la capital de Turquía?','Ankara','Estambul','Esmirna','Antalya','Es capital desde octubre de 1923; Estambul era la antigua capital otomana.'],
+['¿De qué están hechas las «chimeneas de hadas» de Capadocia?','De toba volcánica','De mármol','De granito','De coral','La lluvia y el viento las han ido esculpiendo durante miles de años.']]},
+{k:'uk',n:'Reino Unido',c:'#253a72',m:'Big Ben',q:[
+['¿Qué es en realidad el «Big Ben» de Londres?','La gran campana del reloj','La torre del reloj','La esfera del reloj','El palacio de Westminster','La campana está dentro de la torre del palacio de Westminster.'],
+['¿Cómo se llama oficialmente, desde 2012, la torre del Big Ben?','Torre Isabel','Torre Victoria','Torre de San Esteban','Torre Jorge','Se le dio el nombre por el jubileo de diamante de Isabel II.'],
+['¿Hacia cuándo se colocaron las grandes piedras de Stonehenge?','Hacia el 2500 a. C.','Hacia el 500 a. C.','Hacia el año 400','Hacia el año 1200','Su primera fase se hizo hacia el 3000 a. C.'],
+['¿Cuál es la moneda del Reino Unido?','Libra esterlina','Euro','Dólar','Corona','El Reino Unido nunca adoptó el euro.']]},
+{k:'kh',n:'Camboya',c:'#6e4597',m:'Angkor Wat',q:[
+['¿Qué imperio construyó Angkor Wat?','Jemer','Mongol','Siamés','Chino','Se levantó en el siglo XII, bajo el rey Suryavarman II.'],
+['¿A qué dios estaba dedicado en origen Angkor Wat?','Visnú','Buda','Shiva','Brahma','Nació como templo hindú y más tarde pasó a ser budista.'],
+['¿Dónde aparece dibujado Angkor Wat?','En la bandera de Camboya','En el escudo de Tailandia','En los billetes de Vietnam','En el sello de la UNESCO','Es el gran símbolo del país.'],
+['¿Cuál es la capital de Camboya?','Nom Pen','Siem Reap','Vientián','Hanói','Angkor está cerca de Siem Reap; Vientián es la capital de Laos y Hanói, la de Vietnam.']]},
+{k:'us',n:'Estados Unidos',c:'#c0421a',m:'Golden Gate',q:[
+['¿En qué ciudad está el puente Golden Gate, inaugurado en 1937?','San Francisco','Nueva York','Seattle','Los Ángeles','Al terminarse era el puente colgante más largo del mundo.'],
+['¿En qué año se inauguró la Estatua de la Libertad?','1886','1776','1901','1865','Fue un regalo de Francia.'],
+['¿En qué año se declaró la independencia de Estados Unidos?','1776','1789','1756','1812','La Declaración de Independencia se aprobó el 4 de julio de 1776 en Filadelfia.'],
+['¿Quién fue el primer ser humano en pisar la Luna?','Neil Armstrong','Buzz Aldrin','Yuri Gagarin','Michael Collins','Fue el 20 de julio de 1969 (hora de EE. UU.), en la misión Apolo 11.']]},
+{k:'br',n:'Brasil',c:'#1d8048',m:'Cristo Redentor',q:[
+['¿En qué año se inauguró el Cristo Redentor de Río de Janeiro?','1931','1908','1922','1950','Se inauguró el 12 de octubre de 1931. Mide unos 30 m.'],
+['¿Sobre qué montaña está el Cristo Redentor?','Corcovado','Pan de Azúcar','Monte Roraima','Pico da Neblina','El Pan de Azúcar es el otro gran mirador de Río.'],
+['¿Qué idioma es el oficial de Brasil?','Portugués','Español','Brasileño','Francés','Brasil es el país con más hablantes de portugués del mundo.'],
+['¿Con qué país comparte Brasil las cataratas del Iguazú?','Argentina','Paraguay','Uruguay','Bolivia','Según la época del año hay entre 150 y 275 saltos; el más famoso es la Garganta del Diablo.'],
+['¿Cuál es el río más caudaloso del mundo?','Amazonas','Nilo','Yangtsé','Misisipi','El Amazonas aporta cerca de una quinta parte del agua dulce que los ríos llevan a los océanos.']]},
+{k:'au',n:'Australia',c:'#106a87',m:'Ópera de Sídney',q:[
+['¿De qué país era Jørn Utzon, el arquitecto de la Ópera de Sídney?','Dinamarca','Australia','Suecia','Reino Unido','En 2003 recibió el premio Pritzker, el más importante de la arquitectura.'],
+['¿En qué año se inauguró la Ópera de Sídney?','1973','1956','1988','2000','Utzon ni siquiera fue invitado a la inauguración.'],
+['¿Cuál es la capital de Australia?','Canberra','Sídney','Melbourne','Perth','La Constitución exigía una capital en Nueva Gales del Sur, a más de 100 millas de Sídney. Canberra se eligió en 1908.'],
+['¿Qué está prohibido hacer en Uluru desde octubre de 2019?','Escalarlo','Fotografiarlo','Acampar a menos de 100 km','Visitarlo de noche','Es una roca sagrada para el pueblo anangu.']]},
+{k:'ru',n:'Rusia',c:'#7a2a3c',m:'San Basilio',q:[
+['¿Qué gobernante mandó construir la catedral de San Basilio, en la Plaza Roja de Moscú?','Iván el Terrible','Pedro el Grande','Catalina la Grande','Nicolás II','Se construyó entre 1555 y 1561.'],
+['¿Qué victoria conmemora la catedral de San Basilio?','La conquista de Kazán','La derrota de Napoleón','La fundación de San Petersburgo','La batalla de Stalingrado','Kazán cayó en 1552.'],
+['¿Cuál es el lago más profundo del mundo, en Siberia?','Baikal','Ladoga','Onega','Caspio','Supera los 1.600 m de profundidad.'],
+['¿Cuál es la moneda de Rusia?','Rublo','Zloty','Grivna','Lev','El zloty es de Polonia, la grivna de Ucrania y el lev de Bulgaria.']]},
+{k:'de',n:'Alemania',c:'#3a4a5e',m:'Neuschwanstein',q:[
+['¿Qué rey mandó construir el castillo de Neuschwanstein?','Luis II de Baviera','Federico el Grande','Guillermo II','Francisco José I','La primera piedra se puso en 1869 y el castillo nunca llegó a terminarse del todo.'],
+['¿En qué año cayó el Muro de Berlín?','1989','1991','1985','1979','Cayó la noche del 9 de noviembre de 1989.'],
+['¿En qué año se reunificó Alemania?','1990','1989','1992','1985','Fue el 3 de octubre de 1990, menos de un año después de la caída del Muro.'],
+['¿Dónde nace el Danubio?','En la Selva Negra','En los Alpes','En los Cárpatos','En el Harz','Desemboca en el mar Negro. Es el segundo río más largo de Europa, tras el Volga.']]},
+{k:'pt',n:'Portugal',c:'#56682a',m:'Torre de Belém',q:[
+['¿De qué estilo es la Torre de Belém, en Lisboa?','Manuelino','Barroco','Gótico flamígero','Modernista','Se construyó hacia 1514-1520. Es Patrimonio de la Humanidad desde 1983.'],
+['¿Qué río desemboca en el Atlántico en Lisboa?','Tajo','Duero','Guadiana','Miño','El Tajo es el río más largo de la península ibérica: nace en Teruel.'],
+['¿Qué país tiene más hablantes de portugués del mundo?','Brasil','Portugal','Angola','Mozambique','Brasil tiene muchos más habitantes que todos los demás países lusófonos juntos.'],
+['¿Desde qué ciudad zarpó Vasco da Gama en 1497 en su viaje a la India?','Lisboa','Oporto','Sagres','Faro','Salió el 8 de julio de 1497. Su tumba está en el monasterio de los Jerónimos, muy cerca de la Torre de Belém.']]},
+{k:'jo',n:'Jordania',c:'#a64d33',m:'Petra',q:[
+['¿Qué pueblo excavó en la roca la ciudad de Petra?','Nabateos','Romanos','Persas','Fenicios','Petra fue la capital del reino nabateo.'],
+['¿En qué año fue elegida Petra una de las nuevas siete maravillas del mundo?','2007','1999','2012','2001','En la misma lista están Machu Picchu, Chichén Itzá y la Gran Muralla.'],
+['¿Qué tiene de especial la orilla del mar Muerto, entre Jordania e Israel?','Es el punto más bajo de tierra firme','Es el lago más profundo del mundo','Es el lago más grande de Asia','Es el lago más antiguo del mundo','Está a unos 430 m bajo el nivel del mar, y sigue bajando cada año.'],
+['¿Cuál es la capital de Jordania?','Amán','Damasco','Beirut','Bagdad','Damasco es la capital de Siria, Beirut la de Líbano y Bagdad la de Irak.']]},
+{k:'jp',n:'Japón',c:'#c23b4b',m:'Monte Fuji',q:[
+['¿En qué ciudad está el Pabellón Dorado (Kinkaku-ji)?','Kioto','Tokio','Osaka','Hiroshima','Sus dos pisos superiores están cubiertos de pan de oro. El actual es una copia terminada en 1955: el original lo quemó un joven monje en 1950.'],
+['¿Cuánto mide el monte Fuji, la montaña más alta de Japón?','3.776 m','2.456 m','4.810 m','5.895 m','Es un volcán: su última erupción confirmada empezó en diciembre de 1707.'],
+['¿Qué recuerda la Cúpula Genbaku de Hiroshima, Patrimonio de la Humanidad desde 1996?','La bomba atómica de 1945','El terremoto de 1923','El fin de los samuráis','La llegada de los primeros europeos','Es uno de los pocos edificios que quedaron en pie cerca del lugar de la explosión.'],
+['¿Cuál es la moneda de Japón?','Yen','Won','Yuan','Rupia','El won es la moneda de Corea del Sur y el yuan, la de China.']]},
+{k:'ma',n:'Marruecos',c:'#9a3b1f',m:'Koutoubia',q:[
+['¿Cuál es la capital de Marruecos?','Rabat','Casablanca','Marrakech','Fez','Casablanca es la ciudad más grande, pero la capital es Rabat.'],
+['¿En qué ciudad está la mezquita de Hassan II, construida en parte sobre el océano Atlántico?','Casablanca','Rabat','Tánger','Agadir','Se terminó en 1993 y su minarete mide 210 m.'],
+['¿En qué ciudad se alza el minarete de la Koutoubia?','Marrakech','Fez','Mequinez','Rabat','Es obra almohade del siglo XII, de la misma época que la Giralda de Sevilla, con la que guarda un gran parecido.'],
+['¿De qué color están pintadas las casas de Chefchaouen?','Azul','Blanco','Rosa','Amarillo','Está en las montañas del Rif.']]},
+{k:'cl',n:'Chile',c:'#2c5f8a',m:'Moái',q:[
+['¿Cómo se llaman las grandes estatuas de piedra de la Isla de Pascua?','Moáis','Tikis','Atlantes','Chac Mool','La isla es chilena desde 1888 y tiene casi 900 moáis.'],
+['¿Con qué nombre llaman sus habitantes a la Isla de Pascua?','Rapa Nui','Aotearoa','Tahití','Hawaiki','Aotearoa es el nombre maorí de Nueva Zelanda.'],
+['¿Cuál es el desierto no polar más árido del mundo, en el norte de Chile?','Atacama','Sahara','Namib','Mojave','En algunas zonas llueve apenas 1 a 3 mm al año.'],
+['¿Qué poeta chileno, premio Nobel de Literatura en 1971, tuvo casas que hoy son museo en Santiago, Valparaíso e Isla Negra?','Pablo Neruda','Gabriela Mistral','Vicente Huidobro','Nicanor Parra','Su favorita era la de Isla Negra, donde está enterrado con su esposa, Matilde Urrutia.']]},
+{k:'ae',n:'Emiratos Árabes Unidos',s:'Emiratos',c:'#8a6d1f',m:'Burj Khalifa',q:[
+['¿En qué ciudad está el Burj Khalifa, inaugurado en 2010?','Dubái','Abu Dabi','Doha','Riad','En 2007, todavía en obras, superó a la CN Tower de Toronto como la estructura exenta más alta del mundo.'],
+['¿Cuánto mide el Burj Khalifa?','828 m','632 m','541 m','1.008 m','Tiene más del doble de altura que la torre Eiffel.'],
+['¿Cuál es la capital de los Emiratos Árabes Unidos?','Abu Dabi','Dubái','Sharjah','Doha','Dubái es la ciudad más conocida, pero la capital es Abu Dabi. Doha es la capital de Catar.'],
+['¿Qué museo, el primero con este nombre fuera de Francia, se inauguró en Abu Dabi en 2017?','El Louvre','El Prado','El Hermitage','El Museo Británico','Muy cerca está la Gran Mezquita Sheikh Zayed, abierta en 2007.']]},
+{k:'be',n:'Bélgica',c:'#5b4a8a',m:'Atomium',q:[
+['¿En qué ciudad está el Atomium?','Bruselas','Amberes','Brujas','Lieja','Se construyó para la Exposición Universal de 1958.'],
+['¿Qué representa el Atomium?','Un cristal de hierro ampliado','Una molécula de agua','El sistema solar','Un átomo de uranio','Está ampliado 165.000 millones de veces.'],
+['¿En qué año fue declarada Patrimonio de la Humanidad la Grand-Place de Bruselas?','1998','1958','1979','2010','Fue el primer lugar de Bruselas en entrar en la lista de la UNESCO.'],
+['¿Qué es el Manneken Pis de Bruselas?','Una pequeña estatua de un niño orinando','Un barrio medieval','Una cerveza trapense','Un carillón del Ayuntamiento','Es uno de los símbolos más famosos de la ciudad.']]},
+{k:'ar',n:'Argentina',c:'#4479a8',m:'Obelisco',q:[
+['¿Qué conmemora el Obelisco de Buenos Aires, inaugurado en 1936?','Los 400 años de la primera fundación de la ciudad','El centenario de la independencia','La llegada del ferrocarril','El fin de la Primera Guerra Mundial','La primera fundación de Buenos Aires fue la de Pedro de Mendoza, en 1536.'],
+['¿Cuál es la montaña más alta de América?','Aconcagua','Chimborazo','Denali','Huascarán','Mide unos 6.961 m y está en la provincia de Mendoza.'],
+['¿Cómo se llama el salto más famoso de las cataratas del Iguazú?','Garganta del Diablo','Salto Ángel','Salto del Laja','Cola de Caballo','Según la época del año hay entre 150 y 275 saltos.'],
+['¿En qué ciudad está el barrio de La Boca, con su famoso Caminito?','Buenos Aires','Rosario','Córdoba','Montevideo','Sus casas de chapa pintadas de colores las levantaron trabajadores del puerto.']]},
+{k:'id',n:'Indonesia',c:'#2f6b3a',m:'Borobudur',q:[
+['¿Qué tipo de templo es Borobudur, el mayor del mundo de su clase?','Budista','Hindú','Sintoísta','Taoísta','Se construyó hacia los siglos VIII y IX.'],
+['¿En qué isla está Borobudur?','Java','Bali','Sumatra','Borneo','En esa misma isla está Yakarta, la mayor ciudad del país.'],
+['¿Qué gran templo hindú del siglo IX está, como Borobudur, en Java?','Prambanan','Angkor Wat','Bagan','Ellora','Su edificio central mide 47 m. Es Patrimonio de la Humanidad desde 1991.'],
+['¿Cuántas islas tiene aproximadamente Indonesia?','Unas 17.000','Unas 700','Unas 3.000','Unas 50.000','Bali es una de las más famosas.']]},
+{k:'hr',n:'Croacia',c:'#1f5a8a',m:'Murallas de Dubrovnik',q:[
+['¿Qué ciudad croata, rodeada de murallas medievales, es Patrimonio de la Humanidad desde 1979?','Dubrovnik','Zagreb','Zadar','Rijeka','Fue la capital de la República de Ragusa.'],
+['¿Qué emperador romano construyó el palacio sobre el que creció la ciudad de Split?','Diocleciano','Adriano','Trajano','Constantino','Lo levantó a caballo entre los siglos III y IV.'],
+['¿Qué parque nacional croata es famoso por sus lagos escalonados unidos por cascadas?','Plitvice','Triglav','Durmitor','Tatra','Son 16 lagos principales. Es Patrimonio de la Humanidad desde 1979.'],
+['¿Qué moneda usa Croacia desde 2023?','Euro','Kuna','Dinar','Corona','Antes usaba la kuna.']]},
+{k:'ca',n:'Canadá',c:'#b02a2a',m:'CN Tower',q:[
+['¿Cuál es la capital de Canadá?','Ottawa','Toronto','Montreal','Vancouver','La reina Victoria la eligió como capital a finales de 1857.'],
+['¿En qué ciudad está la CN Tower, abierta al público en 1976?','Toronto','Vancouver','Montreal','Calgary','Mide unos 553 m. Fue la estructura exenta más alta del mundo hasta 2007.'],
+['¿Cuáles son los idiomas oficiales de Canadá?','Inglés y francés','Solo inglés','Inglés y español','Francés y alemán','En la provincia de Quebec la mayoría habla francés.'],
+['¿Con qué país comparte Canadá las cataratas del Niágara?','Estados Unidos','Con ninguno','México','Dinamarca','La frontera entre los dos países pasa por el río Niágara.']]},
+{k:'is',n:'Islandia',c:'#355f7a',m:'Hallgrímskirkja',q:[
+['¿Cuál es la capital de Islandia, la capital de un estado soberano más al norte del mundo?','Reikiavik','Akureyri','Nuuk','Tórshavn','Está a unos 64° de latitud norte. Nuuk es la capital de Groenlandia.'],
+['¿En qué año se fundó el Althing, la asamblea de Islandia, en Þingvellir?','930','1262','1550','1814','Se reunía al aire libre. Se suele decir que es el parlamento más antiguo del mundo que sigue existiendo.'],
+['¿Qué palabra internacional viene del nombre de una fuente termal islandesa?','Géiser','Glaciar','Fiordo','Volcán','Viene de Geysir, en el suroeste de la isla. Hay referencias escritas a ella desde 1294.'],
+['¿En qué se dice que se inspiró la forma de la iglesia Hallgrímskirkja, en Reikiavik?','En las columnas de basalto','En los icebergs','En los barcos vikingos','En las auroras boreales','Su arquitecto, Guðjón Samúelsson, quiso recordar los paisajes volcánicos de Islandia.']]},
+{k:'cz',n:'República Checa',s:'Chequia',c:'#6b3f2a',m:'Reloj astronómico de Praga',q:[
+['¿Hacia qué año se instaló el reloj astronómico de Praga?','1410','1610','1810','1210','Está en el Ayuntamiento de la Ciudad Vieja y es el reloj astronómico más antiguo que sigue funcionando.'],
+['¿Qué río cruza el puente de Carlos, en Praga?','Moldava','Danubio','Elba','Vístula','Las obras empezaron en 1357, bajo el rey Carlos IV.'],
+['¿Qué récord Guinness tiene el castillo de Praga?','Es el mayor castillo antiguo del mundo','Es el castillo más alto de Europa','Es el castillo más visitado del mundo','Tiene la torre más alta de Europa','Mide unos 570 m de largo y hoy es la sede de la presidencia checa.'],
+['¿Cuál es la moneda de la República Checa?','Corona checa','Euro','Zloty','Florín','Es miembro de la Unión Europea, pero no ha adoptado el euro.']]},
+{k:'za',n:'Sudáfrica',c:'#2e7a6b',m:'Montaña de la Mesa',q:[
+['¿Sobre qué ciudad se alza la Montaña de la Mesa (Table Mountain)?','Ciudad del Cabo','Johannesburgo','Durban','Pretoria','Su cima es casi plana, de ahí su nombre.'],
+['¿En qué año fue elegido Nelson Mandela presidente de Sudáfrica?','1994','1990','1999','1985','Había salido de prisión en 1990, tras 27 años encarcelado.'],
+['¿En qué isla pasó Mandela 18 de sus 27 años de cárcel?','Robben Island','Santa Elena','Zanzíbar','Madagascar','La isla está frente a Ciudad del Cabo y hoy es un museo.'],
+['¿Qué navegante portugués fue el primer europeo en doblar el cabo de Buena Esperanza, en 1488?','Bartolomeu Dias','Vasco da Gama','Fernando de Magallanes','Pedro Álvares Cabral','Diez años después, Vasco da Gama siguió esa ruta hasta la India.']]}
+];
+const WK=Object.fromEntries(W.map(c=>[c.k,c]));
+
+// dibujos de los sellos, en una caja de 60x60. i = tinta clara, c = color del sello
+const ICON={
+it:(i,c)=>`<path fill="${i}" d="M3 52V22Q30 9 57 22V52Z"/>${[8,16,24,32,40,48].map(x=>`<rect x="${x}" y="24" width="5" height="9" rx="2.5" fill="${c}"/><rect x="${x}" y="38" width="5" height="12" rx="2.5" fill="${c}"/>`).join('')}`,
+es:(i,c)=>`<g fill="${i}">${[[12,16],[24,4],[36,4],[48,16]].map(([x,t])=>`<path d="M${x-6} 50L${x-2} ${t+6}Q${x} ${t-2} ${x+2} ${t+6}L${x+6} 50Z"/><circle cx="${x}" cy="${t}" r="2"/>`).join('')}<rect x="2" y="48" width="56" height="8"/></g>`,
+fr:(i,c)=>`<path fill="${i}" d="M28.5 2h3l2 13 3 15 9 26h-8q-7-14-15 0h-8l9-26 3-15z"/><rect x="21" y="28" width="18" height="3" fill="${i}"/><rect x="25" y="14" width="10" height="2.5" fill="${i}"/>`,
+eg:(i,c)=>`<g fill="${i}"><circle cx="48" cy="13" r="6"/><path d="M1 55L22 20L43 55Z"/><path d="M30 55L44 33L58 55Z" opacity=".8"/></g><path d="M22 20L30 33L26 55" fill="none" stroke="${c}" stroke-width="1.5" opacity=".5"/>`,
+pe:(i,c)=>`<path fill="${i}" d="M6 55L24 8L33 24L37 19L56 55Z"/><g fill="${c}">${[44,48,52].map(y=>`<rect x="10" y="${y}" width="40" height="1.6"/>`).join('')}</g>`,
+mx:(i,c)=>`<g fill="${i}"><rect x="3" y="47" width="54" height="8"/><rect x="9" y="39" width="42" height="8"/><rect x="15" y="31" width="30" height="8"/><rect x="21" y="23" width="18" height="8"/><rect x="24" y="13" width="12" height="10"/></g><rect x="27" y="23" width="6" height="32" fill="${c}" opacity=".55"/><rect x="28" y="16" width="4" height="7" fill="${c}"/>`,
+cn:(i,c)=>`<path fill="${i}" d="M0 46L18 34L38 42L60 28V36L38 50L18 42L0 54Z"/><g fill="${i}"><rect x="30" y="22" width="14" height="22"/>${[30,35,40].map(x=>`<rect x="${x}" y="18" width="3" height="5"/>`).join('')}<path d="M2 20Q16 6 30 18" fill="none" stroke="${i}" stroke-width="2" opacity=".6"/></g><rect x="34.5" y="34" width="5" height="10" rx="2.5" fill="${c}"/>`,
+in:(i,c)=>`<g fill="${i}"><rect x="29.3" y="2" width="1.4" height="8"/><path d="M18 34Q17 15 30 9Q43 15 42 34Z"/><rect x="14" y="33" width="32" height="22"/><rect x="5" y="18" width="4" height="37"/><rect x="51" y="18" width="4" height="37"/><circle cx="7" cy="17" r="2.6"/><circle cx="53" cy="17" r="2.6"/></g><path fill="${c}" d="M25 55V45Q30 37 35 45V55Z"/>`,
+gr:(i,c)=>`<g fill="${i}"><path d="M3 18L30 6L57 18Z"/><rect x="5" y="18" width="50" height="5"/>${[8,18,28,38,48].map(x=>`<rect x="${x}" y="25" width="4.5" height="23"/>`).join('')}<rect x="3" y="48" width="54" height="7"/></g>`,
+tr:(i,c)=>`<g fill="${i}"><path d="M14 34Q14 15 30 15Q46 15 46 34Z"/><rect x="29.3" y="9" width="1.4" height="6"/><rect x="10" y="33" width="40" height="22"/><rect x="2" y="14" width="4" height="41"/><rect x="54" y="14" width="4" height="41"/><path d="M2 14L4 3L6 14Z"/><path d="M54 14L56 3L58 14Z"/></g><g fill="${c}">${[16,24,32,40].map(x=>`<rect x="${x}" y="40" width="4" height="8" rx="2"/>`).join('')}</g>`,
+uk:(i,c)=>`<g fill="${i}"><path d="M21 19L30 1L39 19Z"/><rect x="21" y="18" width="18" height="38"/></g><circle cx="30" cy="27" r="5.5" fill="${c}"/><path d="M30 27V23.5M30 27H33" stroke="${i}" stroke-width="1.4"/><g fill="${c}">${[36,44].map(y=>`<rect x="25" y="${y}" width="3" height="5"/><rect x="32" y="${y}" width="3" height="5"/>`).join('')}</g>`,
+kh:(i,c)=>`<g fill="${i}">${[[14,18],[30,4],[46,18]].map(([x,t])=>`<path d="M${x-6} 42Q${x-7} ${t+14} ${x} ${t}Q${x+7} ${t+14} ${x+6} 42Z"/>`).join('')}<rect x="3" y="41" width="54" height="14"/></g><g fill="${c}">${[10,22,34,46].map(x=>`<rect x="${x}" y="45" width="4" height="10" rx="2"/>`).join('')}</g>`,
+us:(i,c)=>`<g fill="${i}"><rect x="14" y="8" width="5" height="48"/><rect x="41" y="8" width="5" height="48"/><rect x="0" y="40" width="60" height="4"/></g><path d="M0 30Q9 14 16.5 9Q30 38 43.5 9Q51 14 60 30" fill="none" stroke="${i}" stroke-width="2"/><g stroke="${i}" stroke-width="1" opacity=".7">${[6,10,23,27,31,35,38,50,54].map(x=>`<path d="M${x} 40V${x<16||x>44?28:30}"/>`).join('')}</g>`,
+br:(i,c)=>`<g fill="${i}"><path d="M0 56L20 40L30 37L40 40L60 56Z"/><circle cx="30" cy="10" r="3.2"/><rect x="27.8" y="13" width="4.4" height="24"/><rect x="15" y="16" width="30" height="4" rx="2"/></g>`,
+au:(i,c)=>`<g fill="${i}"><path d="M5 49Q8 22 29 13Q19 30 21 49Z"/><path d="M19 49Q24 25 44 19Q35 33 37 49Z" opacity=".9"/><path d="M33 49Q40 32 57 29Q50 39 52 49Z" opacity=".8"/><rect x="1" y="48" width="58" height="7"/></g>`,
+ru:(i,c)=>`<g fill="${i}"><path d="M30 3Q41 13 36 22H24Q19 13 30 3Z"/><rect x="25" y="22" width="10" height="30"/><path d="M13 17Q21 25 17 31H9Q5 25 13 17Z"/><rect x="10" y="31" width="6" height="21"/><path d="M47 17Q55 25 51 31H43Q39 25 47 17Z"/><rect x="44" y="31" width="6" height="21"/><rect x="3" y="50" width="54" height="6"/></g><g fill="${c}"><path d="M27 52V44Q30 39 33 44V52Z"/></g>`,
+de:(i,c)=>`<g fill="${i}"><path d="M6 25L12 8L18 25Z"/><rect x="7" y="24" width="10" height="32"/><rect x="18" y="31" width="24" height="25"/><path d="M38 17L44 1L50 17Z"/><rect x="39" y="16" width="10" height="40"/><path d="M18 31L30 22L42 31Z"/></g><g fill="${c}"><rect x="42.5" y="22" width="3" height="5" rx="1.5"/><rect x="10.5" y="31" width="3" height="5" rx="1.5"/><rect x="23" y="37" width="3" height="6" rx="1.5"/><rect x="34" y="37" width="3" height="6" rx="1.5"/><path d="M27 56V48Q30 44 33 48V56Z"/></g>`,
+pt:(i,c)=>`<g fill="${i}"><rect x="20" y="12" width="20" height="30"/>${[19,25.5,32,38.5].map(x=>`<rect x="${x}" y="7" width="3.5" height="6"/>`).join('')}<circle cx="19" cy="13" r="2.8"/><circle cx="41" cy="13" r="2.8"/><rect x="9" y="40" width="42" height="15"/>${[9,15,21,27,33,39,45].map(x=>`<rect x="${x}" y="36" width="4" height="5"/>`).join('')}</g><g fill="${c}"><path d="M27 30V22Q30 18 33 22V30Z"/><rect x="11" y="49" width="38" height="1.5"/></g>`,
+jo:(i,c)=>`<path fill="${i}" opacity=".35" d="M0 56V8Q14 0 30 4Q46 0 60 8V56Z"/><g fill="${i}"><rect x="24" y="10" width="12" height="13"/><path d="M23 10L30 3L37 10Z"/><path d="M8 30L17 23H43L52 30Z"/><rect x="8" y="30" width="44" height="26"/></g><g fill="${c}">${[13,20,38,45].map(x=>`<rect x="${x}" y="33" width="2" height="23"/>`).join('')}<rect x="26" y="14" width="2" height="9"/><rect x="32" y="14" width="2" height="9"/><rect x="26" y="40" width="8" height="16"/></g>`,
+jp:(i,c)=>`<path fill="${i}" opacity=".45" d="M0 52L22 16Q30 11 38 16L60 52Z"/><path fill="${i}" d="M22 16Q30 11 38 16L45 27L39 24L34 28L29 24L24 28L15 27Z"/><g fill="${i}"><path d="M5 35Q19 32 33 35V38H5Z"/><rect x="8" y="41" width="22" height="2.5"/><rect x="10" y="36" width="3" height="20"/><rect x="25" y="36" width="3" height="20"/></g>`,
+ma:(i,c)=>`<g fill="${i}"><circle cx="30" cy="3" r="2"/><rect x="25" y="5" width="10" height="9"/><rect x="19" y="14" width="22" height="42"/>${[19,24,29,34,38].map(x=>`<rect x="${x}" y="11" width="3" height="4"/>`).join('')}</g><g fill="${c}"><path d="M26 30V24Q30 19 34 24V30Z"/><path d="M27 46V40Q30 36 33 40V46Z"/><rect x="21" y="34" width="18" height="1.5"/></g>`,
+cl:(i,c)=>`<path fill="${i}" d="M20 56V45Q16 40 18 30Q16 13 30 9Q44 13 42 30Q44 40 40 45V56Z"/><g fill="${c}"><rect x="21" y="24" width="18" height="3" rx="1.5"/><path d="M28 27H32L33 37H27Z"/><rect x="25" y="41" width="10" height="2" rx="1"/></g>`,
+ae:(i,c)=>`<g fill="${i}"><path d="M27 56V20L29.2 6L30 0L30.8 6L33 20V56Z"/><rect x="21" y="30" width="6" height="26"/><rect x="33" y="24" width="6" height="32"/><rect x="16" y="41" width="5" height="15"/><rect x="39" y="37" width="5" height="19"/><rect x="2" y="54" width="56" height="2"/></g>`,
+be:(i,c)=>`<g stroke="${i}" stroke-width="2.4" fill="none"><path d="M30 8L49 19V41L30 52L11 41V19Z"/><path d="M30 8V52M11 19L49 41M49 19L11 41"/></g><g fill="${i}">${[[30,8],[49,19],[49,41],[30,52],[11,41],[11,19],[30,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5.5"/>`).join('')}</g><g fill="${c}" opacity=".35">${[[30,8],[49,19],[49,41],[30,52],[11,41],[11,19],[30,30]].map(([x,y])=>`<circle cx="${x-1.5}" cy="${y-1.5}" r="1.8"/>`).join('')}</g>`,
+ar:(i,c)=>`<g fill="${i}"><path d="M25.5 54L27.5 10L30 3L32.5 10L34.5 54Z"/><rect x="16" y="52" width="28" height="4"/></g><rect x="29" y="12" width="2" height="3" fill="${c}"/><path d="M0 56H60" stroke="${i}" stroke-width="1" opacity=".5"/>`,
+id:(i,c)=>`<g fill="${i}"><rect x="2" y="48" width="56" height="8"/><rect x="8" y="40" width="44" height="8"/><rect x="14" y="32" width="32" height="8"/><path d="M20 32Q20 17 30 15Q40 17 40 32Z"/><rect x="29" y="5" width="2" height="11"/></g><g fill="${c}">${[11,17,23,29,35,41,47].map(x=>`<circle cx="${x+1}" cy="44" r="1.6"/>`).join('')}${[18,24,30,36,42].map(x=>`<circle cx="${x}" cy="36" r="1.6"/>`).join('')}</g>`,
+hr:(i,c)=>`<g fill="${i}"><rect x="2" y="36" width="44" height="20"/>${[2,8,14,20,26,32].map(x=>`<rect x="${x}" y="32" width="4" height="5"/>`).join('')}<path d="M36 56V18H52V56Z"/>${[36,41,46,50].map(x=>`<rect x="${x}" y="13" width="3" height="6"/>`).join('')}</g><g fill="${c}"><rect x="42" y="24" width="4" height="6" rx="2"/><rect x="42" y="36" width="4" height="6" rx="2"/><rect x="10" y="44" width="4" height="6" rx="2"/><rect x="22" y="44" width="4" height="6" rx="2"/></g><path d="M0 56H60" stroke="${i}" stroke-width="1"/>`,
+ca:(i,c)=>`<g fill="${i}"><rect x="29.2" y="2" width="1.6" height="16"/><ellipse cx="30" cy="15" rx="3" ry="1.6"/><path d="M27 56L28.5 22H31.5L33 56Z"/><ellipse cx="30" cy="24" rx="7.5" ry="3.8"/><path d="M14 56H46V54H14Z"/></g><rect x="22.5" y="23" width="15" height="1.6" fill="${c}"/>`,
+is:(i,c)=>`<g fill="${i}"><path d="M26 56V10L30 1L34 10V56Z"/>${[[22,18],[18,26],[14,34],[10,42],[6,50]].map(([x,y],j)=>`<rect x="${x}" y="${y}" width="4" height="${56-y}"/><rect x="${60-x-4}" y="${y}" width="4" height="${56-y}"/>`).join('')}</g><circle cx="30" cy="18" r="2.6" fill="${c}"/><path d="M28 56V46Q30 43 32 46V56Z" fill="${c}"/>`,
+cz:(i,c)=>`<g fill="${i}"><path d="M18 18L23 4H37L42 18Z"/><circle cx="18" cy="17" r="2"/><circle cx="42" cy="17" r="2"/><rect x="20" y="18" width="20" height="38"/></g><circle cx="30" cy="38" r="8" fill="${c}"/><circle cx="30" cy="38" r="5.5" fill="none" stroke="${i}" stroke-width="1"/><path d="M30 38L30 33.5M30 38L33.5 40" stroke="${i}" stroke-width="1.4"/><rect x="27" y="22" width="6" height="7" rx="3" fill="${c}"/>`,
+za:(i,c)=>`<path fill="${i}" d="M0 48L12 25H47L60 48Z"/><rect x="13" y="20" width="34" height="5" rx="2.5" fill="${i}" opacity=".55"/><rect x="0" y="48" width="60" height="8" fill="${i}" opacity=".4"/><g fill="${c}">${[10,24,38].map(x=>`<rect x="${x}" y="52" width="8" height="1.2"/>`).join('')}</g>`
+};
+const ink='#fff8ec';
+// sello con borde dentado; hole = color del fondo donde se apoya
+function stamp(k,hole){const c=WK[k];return `<svg viewBox="0 0 100 120" role="img" aria-label="Sello de ${c.n}: ${c.m}"><rect x="4" y="4" width="92" height="112" fill="${ink}"/><rect x="4" y="4" width="92" height="112" fill="none" stroke="${hole||'var(--card)'}" stroke-width="7" stroke-dasharray="0 8.6" stroke-linecap="round"/><rect x="12" y="12" width="76" height="96" rx="2" fill="${c.c}"/><g transform="translate(20 20)">${ICON[k](ink,c.c)}</g><text x="50" y="96" text-anchor="middle" fill="${ink}" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="${(c.s||c.n).length>10?12:15}"${(c.s||c.n).length>6?' textLength="66" lengthAdjust="spacingAndGlyphs"':''}>${(c.s||c.n).toUpperCase()}</text><rect x="12" y="12" width="76" height="96" rx="2" fill="none" stroke="${ink}" stroke-width="1" opacity=".5"/></svg>`}
+
+const $=s=>document.querySelector(s);
+const stage=$('#stage');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// orden de opciones fijo para cada pregunta de cada partida
+function order(seed){let h=2166136261;for(const ch of seed)h=Math.imul(h^ch.charCodeAt(0),16777619);const a=[0,1,2,3];for(let i=3;i>0;i--){h=Math.imul(h^(h>>>15),2246822507)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+
+let G=null;             // partida: {v,gid,names,order,pick}
+let A=[null,null];      // respuestas de cada jugador: {gid,a:{pais:[opción elegida...]}}
+let me=null;            // 0, 1 o 'both' (se guarda por partida en este móvil)
+let R=null,confirmNew=false,note='';
+
+const nm=i=>G?G.names[i]:'Jugador '+(i+1);
+const ans=(p,k)=>(A[p]&&A[p].gid===G.gid&&A[p].a[k])||[];
+const Qof=(k,slot)=>WK[k].q[G.pick[k][slot]];
+function res(k){const a=[ans(0,k),ans(1,k)];
+  if(a[0].length<3||a[1].length<3)return{pending:true,a};
+  const s=a.map(x=>x.slice(0,3).filter(o=>o===0).length);
+  if(s[0]!==s[1])return{w:s[0]>s[1]?0:1,s,a};
+  if(a[0].length<4||a[1].length<4)return{tb:true,s,a};
+  const t=a.map(x=>x[3]===0);return{w:t[0]===t[1]?2:(t[0]?0:1),s,t,a}}
+const stageIdx=()=>{const i=G.order.findIndex(k=>res(k).w==null);return i<0?G.order.length:i};
+function todo(p){const s=stageIdx();if(s>=G.order.length)return null;const k=G.order[s],n=ans(p,k).length;
+  if(n<3)return{k,slot:n};if(res(k).tb&&n<4)return{k,slot:3};return null}
+const active=()=>me==='both'?(todo(0)?0:todo(1)?1:null):(todo(me)?me:null);
+const stamps=p=>G.order.filter(k=>{const r=res(k);return r.w===p||r.w===2});
+const hits=p=>G.order.reduce((t,k)=>t+ans(p,k).filter(o=>o===0).length,0);
+const seenKey=()=>'tvl-seen-'+G.gid;
+
+// la partida viaja dentro del enlace: #p=<datos en base64>
+const b64e=s=>btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=s=>decodeURIComponent(escape(atob(s.replace(/-/g,'+').replace(/_/g,'/'))));
+function enc(){return b64e(JSON.stringify({v:1,g:G.gid,n:G.names,o:G.order.join(''),p:G.order.map(k=>G.pick[k].join('')).join(''),a:[0,1].map(p=>G.order.map(k=>ans(p,k).join('')).join('.'))}))}
+function dec(str){const d=JSON.parse(b64d(str));if(d.v!==1||typeof d.g!=='string')throw 0;
+  const order=String(d.o).match(/../g)||[];if(!order.length||!order.every(k=>WK[k]))throw 0;
+  const pick={};order.forEach((k,i)=>{pick[k]=String(d.p).substr(i*4,4).split('').map(Number);if(pick[k].length!==4||pick[k].some(x=>!(x<WK[k].q.length)))throw 0});
+  const a=[0,1].map(p=>{const parts=String((d.a||[])[p]||'').split('.'),o={};order.forEach((k,i)=>{if(parts[i]){o[k]=parts[i].split('').map(Number).slice(0,4);if(o[k].some(x=>!(x>=0&&x<4)))throw 0}});return{gid:d.g,a:o}});
+  return{G:{v:3,gid:d.g.slice(0,24),names:[0,1].map(i=>String((d.n||[])[i]||'Jugador '+(i+1)).slice(0,20)),order,pick},A:a}}
+const count=X=>X.reduce((t,x)=>t+(x?Object.values(x.a).reduce((s,y)=>s+y.length,0):0),0);
+const link=()=>location.href.split('#')[0]+'#p='+enc();
+function save(){ls.set('tvl-'+G.gid,{G,A});ls.set('tvl-last',G.gid);try{history.replaceState(null,'','#p='+enc())}catch(e){}}
+
+function loadHash(){const m=location.hash.match(/^#p=([A-Za-z0-9_-]+)$/);if(!m)return false;
+  let d;try{d=dec(m[1])}catch(e){note='Este enlace está incompleto o dañado. Pide que te lo vuelvan a mandar.';return false}
+  const loc=ls.get('tvl-'+d.G.gid);note='';
+  if(loc&&loc.A){// junta lo que traía el enlace con lo que ya había en este móvil
+    const before=count(d.A);d.A=[0,1].map(p=>{const a={...d.A[p].a};const la=(loc.A[p]&&loc.A[p].a)||{};for(const k of d.G.order)if((la[k]||[]).length>(a[k]||[]).length)a[k]=la[k];return{gid:d.G.gid,a}});
+    if(count(d.A)>before)note='Este enlace es más antiguo que lo que ya habías jugado aquí: te muestro la partida más reciente.'}
+  G=d.G;A=d.A;me=ls.get('tvl-me-'+G.gid);R=null;confirmNew=false;save();return true}
+
+function sendBox(){if(!G||me==='both')return'';const r=1-me,s=stageIdx(),k=G.order[Math.min(s,G.order.length-1)];
+  const msg=s>=G.order.length?`¡Se acabó el viaje en el Trivial viajero! Mira quién ha ganado: ${link()}`:`¡${G.names[r]}, te toca en el Trivial viajero! Estamos en ${WK[k].n}. Abre este enlace para jugar tu parte: ${link()}`;
+  return `<a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Mandar a ${esc(G.names[r])} por WhatsApp</a><button class="btn alt" type="button" data-copy>Copiar enlace</button>`}
+stage.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;
+  const done=()=>{b.textContent='¡Copiado!'};
+  const fall=()=>{const i=document.createElement('input');i.type='text';i.readOnly=true;i.value=link();i.style.width='100%';i.setAttribute('aria-label','Enlace de la partida');b.replaceWith(i);i.select()};
+  try{navigator.clipboard.writeText(link()).then(done,fall)}catch(err){fall()}});
+
+function pass(i){const el=$('#p'+i);if(!G){el.innerHTML='';el.className='pp';return}
+  const won=stamps(i),t=active()===i&&!R;el.className='pp'+(t?' on':'');
+  el.innerHTML=`<div class="lab"><span>Pasaporte${me===i?' · tú':''}</span>${t?'<span class="tag">Le toca</span>':''}</div><h2>${esc(nm(i))}</h2><div class="sc"><b>${won.length}</b>${won.length===1?'sello':'sellos'}</div>
+  <div class="slots">${G.order.map((_,j)=>won[j]?`<div class="won">${stamp(won[j])}</div>`:'<div class="slot"></div>').join('')}</div>`}
+
+function meBox(){const b=$('#meBox');if(!G){b.innerHTML='';return}
+  b.innerHTML='<span style="color:#cfd8ff;font-size:14px">Soy:</span>'+[0,1].map(i=>`<button type="button" class="ghost${me===i?' sel':''}" data-me="${i}">${esc(G.names[i])}</button>`).join('')+`<button type="button" class="ghost${me==='both'?' sel':''}" data-me="both">Los dos</button>`;
+  b.querySelectorAll('[data-me]').forEach(x=>x.onclick=()=>setMe(x.dataset.me==='both'?'both':+x.dataset.me))}
+const setMe=v=>{me=v;ls.set('tvl-me-'+G.gid,me);R=null;render()};
+
+function syncLine(){$('#sync').innerHTML=note?`<b>${esc(note)}</b>`:'<b>Sin cuentas ni registros.</b> La partida viaja dentro del enlace: cuando termines tu parte, mándaselo por WhatsApp. Abre siempre el último enlace que te hayan mandado.'}
+
+function renderLog(){const el=$('#log');if(!G){el.innerHTML='';return}
+  const s=stageIdx(),done=G.order.slice(0,s).reverse();
+  let h='<h3>Diario de viaje</h3>';
+  if(s<G.order.length){const k=G.order[s],r=res(k);h+=`<p class="empty">Ahora en <b>${WK[k].n}</b> · ${esc(nm(0))}: ${Math.min(ans(0,k).length,3)}/3 · ${esc(nm(1))}: ${Math.min(ans(1,k).length,3)}/3${r.tb?' · hay desempate':''}. Las respuestas se ven cuando los dos terminan.</p>`}
+  if(!done.length)h+='<p class="empty" style="margin-top:6px">Aquí aparecerá cada país terminado, con lo que respondió cada uno.</p>';
+  h+=done.map(k=>{const r=res(k),c=WK[k];const slots=[0,1,2].concat(r.t?[3]:[]);
+    const who=r.w===2?'sello para los dos':'sello para '+esc(nm(r.w));
+    return `<details class="entry"><summary>${stamp(k)}<span><b>${c.n}</b> · ${esc(nm(0))} ${r.s[0]}, ${esc(nm(1))} ${r.s[1]}${r.t?' (con desempate)':''}<br><small>${who} · toca para ver las respuestas</small></span></summary><ol>${slots.map(sl=>{const q=Qof(k,sl);
+      return `<li>${sl===3?'<b>Desempate:</b> ':''}${esc(q[0])}<br>Respuesta: <b>${esc(q[1])}</b>${[0,1].map(p=>{const o=r.a[p][sl];return ` · ${esc(nm(p))}: <span class="${o===0?'okt':'kot'}">${o===0?'acierta':'«'+esc(q[1+o])+'»'}</span>`}).join('')}</li>`}).join('')}</ol></details>`}).join('');
+  el.innerHTML=h}
+
+function render(){pass(0);pass(1);meBox();syncLine();renderLog();
+  if(confirmNew&&G){stage.innerHTML=`<h2 class="who">¿Empezar una partida nueva?</h2><p class="sub">La partida actual se queda en los enlaces que ya os habéis mandado.</p><div class="row"><button class="btn" id="yes" type="button">Sí, empezar otra</button><button class="btn alt" id="no" type="button">Seguir jugando</button></div>`;
+    $('#yes').onclick=()=>{confirmNew=false;setup()};$('#no').onclick=()=>{confirmNew=false;render()};return}
+  if(!G)return setup();
+  if(me==null){stage.innerHTML=`<h2 class="who">¿Quién eres?</h2><p class="sub">Elige tu nombre en este móvil. Solo podrás responder tus preguntas.</p><div class="row" style="margin-top:18px">${[0,1].map(i=>`<button class="btn" type="button" data-w="${i}">${esc(G.names[i])}</button>`).join('')}<button class="btn alt" type="button" data-w="both">Jugamos los dos en este móvil</button></div>`;
+    stage.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>setMe(b.dataset.w==='both'?'both':+b.dataset.w));return}
+  if(R)return showReveal();
+  const s=stageIdx(),seen=ls.get(seenKey())||0;
+  if(seen<s)return showResult(G.order[seen],seen);
+  if(s>=G.order.length)return showEnd();
+  const p=active();
+  if(p!=null)return showQuestion(p,todo(p));
+  // a este móvil no le toca: hay que mandar el enlace al rival
+  const k=G.order[s],r=res(k),rv=1-me;
+  stage.innerHTML=`<p class="sub">País ${s+1} de ${G.order.length}</p><h2 class="who">Ahora le toca a ${esc(nm(rv))}</h2><div class="bigstamp" style="opacity:.55">${stamp(k)}</div>
+  <p class="sub">Ya has respondido ${r.tb?'el desempate':'tus preguntas'} de ${WK[k].n}. Mándale el enlace a ${esc(nm(rv))} para que juegue su parte. Cuando te devuelva el suyo, ábrelo para ver quién se lleva el sello.</p>
+  <div class="row">${sendBox()}</div>`}
+
+function showQuestion(p,t){const {k,slot}=t,c=WK[k],q=Qof(k,slot),o=order(G.gid+k+slot),s=stageIdx();
+  stage.innerHTML=`<div class="ribbon" style="background:${c.c}"><span class="big">${c.n}</span><span>${slot===3?'Desempate':`Pregunta ${slot+1} de 3`} · responde ${esc(nm(p))}</span><span class="dots" aria-hidden="true">${[0,1,2].map(i=>`<i class="${i<Math.min(slot,3)?'f':''}"></i>`).join('')}</span></div>
+  ${slot===3?`<p class="note">¡Empate a ${res(k).s[0]}! Una pregunta más para decidir el sello de ${c.n}.</p>`:slot===0&&me==='both'?`<p class="note">Turno de ${esc(nm(p))}. ${esc(nm(1-p))}, no mires.</p>`:''}
+  <h2 class="q">${esc(q[0])}</h2>
+  <div class="opts">${o.map((x,i)=>`<button class="opt" data-o="${x}" type="button"><kbd>${i+1}</kbd><span>${esc(q[1+x])}</span></button>`).join('')}</div>
+  <p class="sub" style="margin-top:16px">País ${s+1} de ${G.order.length} · en juego: el sello de ${c.m}</p>`;
+  stage.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(p,k,slot,+b.dataset.o))}
+
+function answer(p,k,slot,o){if(ans(p,k).length!==slot)return;
+  if(!A[p]||A[p].gid!==G.gid)A[p]={gid:G.gid,a:{}};
+  A[p]=JSON.parse(JSON.stringify(A[p]));A[p].a[k]=ans(p,k).concat(o);R={p,k,slot,o};save();render()}
+
+function showReveal(){const {p,k,slot,o}=R,c=WK[k],q=Qof(k,slot),ord=order(G.gid+k+slot),ok=o===0;
+  const last=slot===3||slot===2;
+  stage.innerHTML=`<div class="ribbon" style="background:${c.c}"><span class="big">${c.n}</span><span>${slot===3?'Desempate':`Pregunta ${slot+1} de 3`} · ${esc(nm(p))}</span></div><h2 class="q">${esc(q[0])}</h2>
+  <div class="opts">${ord.map((x,i)=>`<button class="opt ${x===0?'ok':x===o?'ko':'x'}" type="button" disabled><kbd>${i+1}</kbd><span>${esc(q[1+x])}</span></button>`).join('')}</div>
+  <div class="res"><h3>${ok?'¡Correcto!':'¡Fallo!'}</h3><div class="fact"><b>Respuesta: ${esc(q[1])}.</b> ${esc(q[5])}</div></div>
+  <div class="row"><button class="btn" id="nx" type="button">${last?'Terminar '+c.n:'Siguiente pregunta'}</button></div>`;
+  $('#nx').onclick=()=>{R=null;render()};$('#nx').focus({preventScroll:true})}
+
+function showResult(k,i){const r=res(k),c=WK[k],w=r.w;
+  const title=w===2?'¡Sello para los dos!':`¡${esc(nm(w))} se lleva el sello!`;
+  const why=r.t?`Empate a ${r.s[0]} en las tres preguntas. En el desempate, ${r.t[0]&&r.t[1]?'acertasteis los dos':r.t[0]||r.t[1]?'acertó '+esc(nm(r.t[0]?0:1)):'fallasteis los dos'}.`:'';
+  stage.innerHTML=`<p class="sub">${c.n} · resultado</p><h2 class="who">${title}</h2>
+  <div class="${w===2?'duo':''}">${w===2?`<div class="bigstamp">${stamp(k)}</div><div class="bigstamp">${stamp(k)}</div>`:`<div class="bigstamp">${stamp(k)}</div>`}</div>
+  <div class="score">${[0,1].map(p=>`<div>${esc(nm(p))}<b>${r.s[p]}</b></div>`).join('')}</div>${why?`<p class="sub">${why}</p>`:''}
+  <p class="sub">En el diario de viaje, abajo, puedes ver qué respondió cada uno.</p>
+  <div class="row"><button class="btn" id="nx" type="button">${i+1>=G.order.length?'Ver el final del viaje':'Viajar a '+WK[G.order[i+1]].n}</button></div>`;
+  $('#nx').onclick=()=>{ls.set(seenKey(),i+1);render()}}
+
+function showEnd(){const st=[stamps(0).length,stamps(1).length],h=[hits(0),hits(1)];
+  let w=st[0]!==st[1]?(st[0]>st[1]?0:1):(h[0]!==h[1]?(h[0]>h[1]?0:1):-1);
+  const how=st[0]!==st[1]?`${st[0]} sellos a ${st[1]}`:w<0?`Empate a ${st[0]} sellos y ${h[0]} aciertos`:`Empate a ${st[0]} sellos; gana por aciertos (${h[0]} a ${h[1]})`;
+  stage.innerHTML=`<div style="text-align:center"><p class="sub">Fin del viaje</p><div class="big" style="font-size:clamp(44px,7vw,72px)">${w<0?'¡Empate!':'¡Gana '+esc(nm(w))+'!'}</div><p class="sub">${how}</p></div>
+  <div style="overflow-x:auto"><table class="tbl"><thead><tr><th>País</th><th>${esc(nm(0))}</th><th>${esc(nm(1))}</th><th>Sello</th></tr></thead><tbody>${G.order.map(k=>{const r=res(k);return `<tr><td>${WK[k].n}</td><td>${r.s[0]}</td><td>${r.s[1]}</td><td>${r.w===2?'Los dos':esc(nm(r.w))}</td></tr>`}).join('')}<tr><td><b>Sellos</b></td><td><b>${st[0]}</b></td><td><b>${st[1]}</b></td><td></td></tr></tbody></table></div>
+  ${me!=='both'?`<p class="sub">Si ${esc(nm(1-me))} aún no ha visto el final, mándale el enlace.</p>`:''}
+  <div class="row">${sendBox()}<button class="btn" id="again" type="button">Revancha con otros países</button><button class="btn alt" id="cfg" type="button">Cambiar ajustes</button></div>`;
+  $('#again').onclick=()=>start(G.names,G.order.length,me);$('#cfg').onclick=setup}
+
+function start(names,n,who){const ks=shuffle(W.map(c=>c.k)).slice(0,n),pick={};ks.forEach(k=>pick[k]=shuffle(WK[k].q.map((_,i)=>i)).slice(0,4));
+  G={v:3,gid:Date.now().toString(36)+Math.random().toString(36).slice(2,6),names,order:ks,pick};
+  A=[{gid:G.gid,a:{}},{gid:G.gid,a:{}}];R=null;confirmNew=false;note='';me=who==null?null:who;if(me!=null)ls.set('tvl-me-'+G.gid,me);save();render()}
+
+function setup(){const o=G||{names:(ls.get('tv-conf')||{}).names||['Jugador 1','Jugador 2'],order:{length:20}};
+  stage.innerHTML=`<h2 class="who" style="text-align:left">Preparad los pasaportes</h2><p class="sub" style="text-align:left">El viaje pasa por varios países. En cada uno, los dos respondéis las mismas 3 preguntas, cada uno desde su móvil. Quien acierte más se lleva el sello del país. Al final, gana quien tenga más sellos.</p>
+  <form id="f" style="margin-top:18px"><div class="two"><label for="n0">Tu nombre<input type="text" id="n0" maxlength="20" value="${esc(o.names[0])}"></label><label for="n1">Tu rival<input type="text" id="n1" maxlength="20" value="${esc(o.names[1])}"></label></div>
+  <label for="nc">Duración del viaje<select id="nc">${[10,15,20,25,W.length].map(n=>`<option value="${n}"${n==([10,15,20,25,W.length].includes(o.order.length)?o.order.length:20)?' selected':''}>${n===W.length?'Todos los países ('+n+')':n+' países'}</option>`).join('')}</select></label>
+  <ul class="rules"><li>Nadie necesita cuenta: la partida va dentro del enlace que os mandáis por WhatsApp.</li><li>Sin límite de tiempo: piensa lo que quieras.</li><li>No verás las respuestas de tu rival hasta que los dos terminéis el país.</li><li>Si empatáis en un país, hay una pregunta de desempate. Si seguís empatados, sello para los dos.</li><li>Si al final empatáis a sellos, gana quien tenga más aciertos.</li></ul>
+  <div class="row" style="margin-top:0"><button class="btn" type="submit">Empezar el viaje</button>${G?'<button class="btn alt" type="button" id="cancel">Volver</button>':''}</div></form>`;
+  if(G)$('#cancel').onclick=render;
+  $('#f').onsubmit=e=>{e.preventDefault();const names=[$('#n0').value.trim()||'Jugador 1',$('#n1').value.trim()||'Jugador 2'];ls.set('tv-conf',{names});start(names,+$('#nc').value,0)}}
+
+document.addEventListener('keydown',e=>{if(e.target.matches('input,select'))return;
+  if(R&&(e.key==='Enter'||e.key===' ')){e.preventDefault();$('#nx')&&$('#nx').click();return}
+  if(/^[1-4]$/.test(e.key)){const b=stage.querySelectorAll('.opt:not(:disabled)')[+e.key-1];if(b){e.preventDefault();b.click()}}});
+$('#reset').onclick=()=>{R=null;if(G&&stageIdx()<G.order.length){confirmNew=true;render()}else setup()};
+addEventListener('hashchange',()=>{if(loadHash())render()});
+
+// arranque: el enlace manda; si no hay enlace, la última partida de este móvil
+if(!loadHash()){const last=ls.get('tvl-last'),loc=last&&ls.get('tvl-'+last);if(loc&&loc.G){G=loc.G;A=loc.A;me=ls.get('tvl-me-'+G.gid);try{history.replaceState(null,'','#p='+enc())}catch(e){}}}
+render();
+}
+</script>
+</body>
+</html>
