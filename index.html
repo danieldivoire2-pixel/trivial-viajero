@@ -10,12 +10,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: two travellers competing over a day, bright and playful
-   IDEA a passport that fills with postage stamps, one per country
+   IDEA a real passport booklet that fills with inked entry stamps, one per country
    PICTURE each country's stamp drawn with its most famous monument
-   COLOUR cobalt sea ground, white cards, each stamp in its own ink, cream paper
+   COLOUR raspberry-pink ground, white cards, burgundy passport with gold, each stamp in its own ink on cream paper
    TYPE Barlow Condensed display + Barlow text
    LAYOUT laptop: passport | stage | passport, travel diary below; phone: passports side by side, stage, diary */
-:root{color-scheme:light dark;--bg:light-dark(#1d3fbf,#0b1852);--card:light-dark(#ffffff,#131c3f);--ink:light-dark(#0d1838,#eef2ff);--muted:light-dark(#4a5578,#a9b3d6);--line:light-dark(#d9def0,#2b3767);--soft:light-dark(#f1f4fc,#1a2550);--sun:#ffc824;--ok:#17a05d;--ko:#e0344b;--dark:#0d1838;--paper:#fff8ec}
+:root{color-scheme:light dark;--bg:light-dark(#c93a74,#47112c);--card:light-dark(#ffffff,#2a1020);--ink:light-dark(#2a0f1f,#fdeef5);--muted:light-dark(#6e4a5e,#d6b0c4);--line:light-dark(#f0d3e1,#5a2b47);--soft:light-dark(#fdf1f7,#3a1a2e);--sun:#ffc824;--ok:#17a05d;--ko:#e0344b;--dark:#2a0f1f;--paper:#fff8ec;--sheet:#f8f0e0;--cover:#5a0f2a;--gold:#e5c27a;--onbg:#ffe4f0}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
@@ -24,25 +24,35 @@ button{font:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px max(4vw,16px) 6px;color:#fff;max-width:1240px;margin:0 auto}
 .top h1{font-size:clamp(32px,5vw,48px)}
-.top p{margin:2px 0 0;color:#cfd8ff}
+.top p{margin:2px 0 0;color:var(--onbg)}
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .ghost{background:transparent;color:#fff;border:2px solid #ffffff99;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600}
 .ghost:hover{background:#ffffff1f}
 .ghost.sel{background:#fff;color:var(--dark);border-color:#fff}
-.sync{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px);color:#cfd8ff;font-size:14px}
+.sync{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px);color:var(--onbg);font-size:14px}
 .sync b{color:#fff;font-weight:600}
 .wrap{max-width:1240px;margin:0 auto;padding:12px max(4vw,16px) 20px;display:grid;grid-template-columns:250px minmax(0,1fr) 250px;gap:20px;align-items:start}
-.pp{background:var(--card);border-radius:18px;padding:16px;border:3px solid transparent}
+.pp{background:var(--cover);border-radius:14px 18px 18px 14px;padding:10px 10px 12px;border:3px solid transparent;box-shadow:inset 6px 0 0 #00000033,0 6px 18px #0000003a;color:#2a1a10}
 .pp.on{border-color:var(--sun)}
-.pp .lab{font-size:13px;color:var(--muted);display:flex;justify-content:space-between;gap:6px}
-.pp .tag{background:var(--sun);color:var(--dark);border-radius:999px;padding:1px 10px;font-weight:600;white-space:nowrap}
-.pp h2{font-size:28px;margin:4px 0 0;overflow-wrap:anywhere}
-.pp .sc{font-family:"Barlow Condensed",sans-serif;font-size:20px;font-weight:700;color:var(--muted)}
-.pp .sc b{font-size:56px;color:var(--ink);line-height:1;margin-right:6px}
-.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-.slot{aspect-ratio:5/6;border:2px dashed var(--line);border-radius:6px}
+.cover{display:flex;align-items:center;gap:8px;color:var(--gold);padding:2px 4px 10px}
+.crest{width:30px;height:30px;flex:none}
+.ct{flex:1;display:grid;line-height:1.1}.ct b{font:700 19px "Barlow Condensed",sans-serif;letter-spacing:.14em;text-transform:uppercase}.ct small{font-size:11px;letter-spacing:.06em;opacity:.85}
+.pp .tag{background:var(--sun);color:var(--dark);border-radius:999px;padding:1px 10px;font-weight:600;white-space:nowrap;font-size:13px}
+.page{background-color:var(--sheet);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='24'%3E%3Cg fill='none' stroke='%23e2cfb0' stroke-width='.7'%3E%3Cpath d='M0 12Q15 0 30 12T60 12'/%3E%3Cpath d='M0 12Q15 24 30 12T60 12'/%3E%3C/g%3E%3C/svg%3E");border-radius:6px;padding:10px;position:relative}
+.pdata{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;margin-bottom:8px}
+.photo{width:54px;height:66px;border-radius:4px;background:linear-gradient(#e9dcc4,#d8c6a6);display:grid;place-items:center;font:700 30px "Barlow Condensed",sans-serif;color:#8a6f4a;border:1px solid #cbb48e}
+.fields{display:grid;align-content:start}
+.fields small{font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:#8a6f4a}
+.pp h2{font-size:24px;margin:0 0 2px;overflow-wrap:anywhere;color:#2a1a10}
+.no{font:600 13px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.05em;color:#7a2036}
+.pp .sc{font-family:"Barlow Condensed",sans-serif;font-size:18px;font-weight:700;color:#8a6f4a;margin-top:4px}
+.pp .sc b{font-size:44px;color:#2a1a10;line-height:1;margin-right:5px}
+.mrz{grid-column:1/-1;margin:6px 0 0;font:500 10.5px/1.35 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:#4b3a28;white-space:nowrap;overflow:hidden;border-top:1px dashed #cbb48e;padding-top:6px}
+.visas .vh{display:flex;justify-content:space-between;font:700 11px Barlow,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8a6f4a;border-bottom:1px solid #e2cfb0;padding-bottom:4px}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:8px}
+.slot{aspect-ratio:1;display:grid;place-items:center}.slot span{width:62%;aspect-ratio:1;border:1.5px dashed #d8c3a0;border-radius:50%;display:grid;place-items:center;font:600 11px Barlow,sans-serif;color:#c4ab84}
 .slots svg{width:100%;height:auto;display:block}
-.slots .won:nth-child(3n+1) svg{transform:rotate(-4deg)}.slots .won:nth-child(3n+2) svg{transform:rotate(3deg)}.slots .won:nth-child(3n) svg{transform:rotate(-1.5deg)}
+.slots .won:nth-child(even) svg{transform:translate(2px,3px)}.slots .won:nth-child(3n) svg{transform:translate(-2px,-1px)}
 .stage{background:var(--card);border-radius:22px;padding:clamp(18px,3vw,32px);min-height:460px;display:flex;flex-direction:column}
 .who{font-size:clamp(28px,4vw,40px);text-align:center;text-wrap:balance}
 .sub{color:var(--muted);text-align:center;margin:6px 0 0;text-wrap:pretty}
@@ -68,8 +78,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,su
 .res h3{font-size:30px}
 .fact{background:var(--soft);border-radius:14px;padding:12px 16px}
 .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:auto;padding-top:18px}
-.bigstamp{width:min(200px,50vw);margin:16px auto 4px}
-.bigstamp svg{width:100%;height:auto;display:block;transform:rotate(-4deg)}
+.bigstamp{width:min(210px,52vw);margin:16px auto 4px;background-color:var(--sheet);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='24'%3E%3Cg fill='none' stroke='%23e2cfb0' stroke-width='.7'%3E%3Cpath d='M0 12Q15 0 30 12T60 12'/%3E%3Cpath d='M0 12Q15 24 30 12T60 12'/%3E%3C/g%3E%3C/svg%3E");border-radius:12px;padding:8px;box-shadow:0 2px 10px #0000001f}
+.bigstamp svg{width:100%;height:auto;display:block}
 .duo{display:flex;justify-content:center;gap:12px}.duo .bigstamp{width:min(150px,36vw);margin:16px 0 4px}
 .score{display:flex;justify-content:center;gap:28px;margin-top:10px;font-size:18px}
 .score b{font-family:"Barlow Condensed",sans-serif;font-size:44px;display:block;text-align:center;line-height:1}
@@ -89,18 +99,19 @@ input[type=text],select{font:16px Barlow,sans-serif;padding:11px 12px;border-rad
 .entry:first-of-type{border-top:0}
 .entry summary{display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none}
 .entry summary::-webkit-details-marker{display:none}
-.entry summary svg{width:42px;height:auto;flex:none}
+.entry summary svg{width:50px;height:auto;flex:none;background:var(--sheet);border-radius:8px;padding:2px}
 .entry summary span{flex:1}
 .entry summary small{color:var(--muted)}
 .entry ol{margin:10px 0 0;padding-left:22px;display:grid;gap:8px}
 .okt{color:var(--ok);font-weight:600}.kot{color:var(--ko);font-weight:600}
 .empty{color:var(--muted);margin:0}
-.foot{color:#cfd8ff;text-align:center;font-size:14px;padding:0 16px 24px;max-width:760px;margin:0 auto}
-@media(max-width:860px){.wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stage{grid-column:1/-1;order:-1;min-height:0}.pp{padding:12px}.pp h2{font-size:22px}.pp .sc b{font-size:40px}.slots{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}}
-@media(max-width:560px){.opts,.two{grid-template-columns:minmax(0,1fr)}.opt{min-height:54px;font-size:17px}.slots{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}}
+.foot{color:var(--onbg);text-align:center;font-size:14px;padding:0 16px 24px;max-width:760px;margin:0 auto}
+@media(max-width:860px){.wrap{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stage{grid-column:1/-1;order:-1;min-height:0}.pp{padding:8px 8px 10px}.pp h2{font-size:20px}.pp .sc b{font-size:34px}.photo{width:40px;height:50px;font-size:24px}.ct b{font-size:16px}.ct small{display:none}.crest{width:24px;height:24px}.mrz{font-size:8.5px}.slots{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}}
+@media(max-width:560px){.opts,.two{grid-template-columns:minmax(0,1fr)}.opt{min-height:54px;font-size:17px}.slots{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}.pdata{grid-template-columns:minmax(0,1fr)}.photo{display:none}.page{padding:8px}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="tvInk" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="3" seed="3" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.4 0 0 0 2.2" result="m"/><feComposite in="d" in2="m" operator="in"/></filter><path id="tvTop" d="M14.5 60A45.5 45.5 0 0 1 105.5 60"/><path id="tvBot" d="M9.5 60A50.5 50.5 0 0 0 110.5 60"/></defs></svg>
 <header class="top">
   <div><h1>Trivial viajero</h1><p>Tres preguntas por país. Quien gane, se lleva el sello.</p></div>
   <div class="tools"><span id="meBox" class="tools"></span><button class="ghost" id="reset" type="button">Nueva partida</button></div>
@@ -436,7 +447,258 @@ const W=[
 ['¿De qué país fue colonia Timor Oriental hasta 1975?','Portugal','Países Bajos','España','Reino Unido','Después Indonesia ocupó el territorio hasta 1999.'],
 ['¿En qué año fue reconocida internacionalmente la independencia de Timor Oriental?','2002','1975','1999','1991','Fue el 20 de mayo de 2002. Es uno de los países más jóvenes del mundo.'],
 ['¿Cuáles son los idiomas oficiales de Timor Oriental?','Tetun y portugués','Indonesio e inglés','Tetun e inglés','Portugués y español','El indonesio y el inglés son lenguas de trabajo.'],
-['¿Qué premio recibieron en 1996 los timorenses Carlos Ximenes Belo y José Ramos-Horta?','El Nobel de la Paz','El Príncipe de Asturias','El Nobel de Literatura','El Premio Sájarov','Lo recibieron por buscar una salida pacífica al conflicto de su país.']]}
+['¿Qué premio recibieron en 1996 los timorenses Carlos Ximenes Belo y José Ramos-Horta?','El Nobel de la Paz','El Príncipe de Asturias','El Nobel de Literatura','El Premio Sájarov','Lo recibieron por buscar una salida pacífica al conflicto de su país.']]},
+{k:'sk',n:'Eslovaquia',c:'#2f5d8a',m:'Castillo de Spiš',q:[
+['¿Qué castillo eslovaco, en la UNESCO desde 1993, es uno de los mayores conjuntos de castillos de Europa central?','El castillo de Spiš','El castillo de Bran','El castillo de Malbork','El castillo de Karlštejn','Sus ruinas dominan una colina del este de Eslovaquia.'],
+['Bratislava es la única capital del mundo que limita con dos países. ¿Cuáles?','Austria y Hungría','Austria y Chequia','Hungría y Polonia','Chequia y Polonia','Es un caso único entre las capitales del mundo.'],
+['¿De qué reino fue la catedral de San Martín de Bratislava el templo de coronación entre 1563 y 1830?','Hungría','Bohemia','Polonia','Austria','Se trasladaron allí las coronaciones cuando los otomanos tomaron Székesfehérvár.'],
+['¿Qué país se dividió en 1993 dando lugar a Eslovaquia y a Chequia?','Checoslovaquia','Yugoslavia','Austria-Hungría','La Unión Soviética','Bratislava pasó a ser capital de Eslovaquia el 1 de enero de 1993.']]},
+{k:'bg',n:'Bulgaria',c:'#2d7a4f',m:'Monasterio de Rila',q:[
+['¿Qué ermitaño fundó el monasterio de Rila, el más famoso de Bulgaria?','San Juan de Rila','San Cirilo','San Metodio','San Nicolás','Fue canonizado por la Iglesia ortodoxa y da nombre al monasterio.'],
+['En Bulgaria, ¿qué significa mover la cabeza de lado a lado?','Sí','No','No lo sé','Hola','Y asentir de arriba abajo significa «no»: justo al revés que en España.'],
+['¿En qué siglo se fundó el monasterio de Rila?','En el siglo X','En el siglo XIV','En el siglo VI','En el siglo XVII','Lo que se ve hoy es sobre todo del siglo XIX, del Renacimiento nacional búlgaro.'],
+['¿En qué año entró el monasterio de Rila en la lista del Patrimonio de la Humanidad?','1983','1999','1972','2010','Antes, en 1976, ya se había declarado monumento histórico nacional.']]},
+{k:'rs',n:'Serbia',c:'#8a2b3a',m:'Fortaleza de Belgrado',q:[
+['La fortaleza de Kalemegdan, en Belgrado, vigila la confluencia de dos ríos. ¿Cuáles?','El Sava y el Danubio','El Drina y el Danubio','El Morava y el Sava','El Tisza y el Danubio','Desde su parque se ve cómo se juntan las aguas de los dos ríos.'],
+['¿Qué gran templo de Belgrado es una de las mayores iglesias ortodoxas del mundo?','El templo de San Sava','La catedral de San Basilio','Santa Sofía','La catedral de Alejandro Nevski','Su construcción empezó en 1935 y se interrumpió varias veces por las guerras.'],
+['¿Qué significa «Beograd», el nombre serbio de Belgrado?','Ciudad blanca','Ciudad del río','Fortaleza vieja','Puente de piedra','«Beo» es blanco y «grad», ciudad.'],
+['¿Qué inventor da nombre al aeropuerto de Belgrado?','Nikola Tesla','Thomas Edison','Guglielmo Marconi','Mihajlo Pupin','En Belgrado también hay un museo dedicado a Tesla.']]},
+{k:'al',n:'Albania',c:'#b0282e',m:'Berat, la ciudad de las mil ventanas',q:[
+['¿Qué ciudad albanesa es conocida como «la ciudad de las mil ventanas»?','Berat','Tirana','Durrës','Shkodër','Sus casas otomanas se escalonan por la ladera, ventana sobre ventana.'],
+['¿Qué yacimiento antiguo fue en 1992 el primer Patrimonio de la Humanidad de Albania?','Butrinto','Apolonia','Durrës','Krujë','Butrinto tiene restos griegos, romanos, bizantinos y venecianos.'],
+['¿A qué ciudad se unió Berat en la lista de la UNESCO en 2008?','Gjirokastra','Tirana','Shkodër','Vlorë','Desde entonces el sitio se llama «Centros históricos de Berat y Gjirokastra».'],
+['¿Qué construcciones de hormigón mandó levantar por miles el dictador Enver Hoxha?','Búnkeres','Estatuas','Faros','Presas','Temía una invasión, sobre todo tras romper con la Unión Soviética en los años sesenta.']]},
+{k:'ba',n:'Bosnia y Herzegovina',s:'Bosnia',c:'#1f4e8c',m:'Puente Viejo de Mostar',q:[
+['El Puente Viejo de Mostar fue destruido en 1993 durante la guerra. ¿En qué año se reabrió reconstruido?','2004','1996','1999','2010','Se rehízo con técnicas del siglo XVI y piedra de la cantera original.'],
+['¿Sobre qué río cruza el Puente Viejo de Mostar?','El Neretva','El Drina','El Sava','El Danubio','Es símbolo de la ciudad, y desde él se lanzan al río saltadores locales.'],
+['¿Qué ciudad bosnia celebró los Juegos Olímpicos de Invierno de 1984?','Sarajevo','Mostar','Banja Luka','Tuzla','La ceremonia de apertura fue el 8 de febrero de 1984 en el estadio Koševo.'],
+['¿Qué escritor, que estudió en Sarajevo, ganó el Nobel en 1961 y escribió «Un puente sobre el Drina»?','Ivo Andrić','Danilo Kiš','Meša Selimović','Miroslav Krleža','Nació en 1892 en Travnik, en la actual Bosnia.']]},
+{k:'mk',n:'Macedonia del Norte',s:'Macedonia',c:'#c0392b',m:'Lago Ohrid',q:[
+['¿En qué ciudad nació la Madre Teresa de Calcuta en 1910?','Skopie','Tirana','Pristina','Ohrid','Hoy hay una casa museo en su honor en Skopie.'],
+['¿Qué nombre adoptó oficialmente el país en 2019, tras el acuerdo de Prespa con Grecia?','Macedonia del Norte','Macedonia Superior','Nueva Macedonia','República de Skopie','El acuerdo entró en vigor el 12 de febrero de 2019.'],
+['¿Con qué país comparte Macedonia del Norte el lago Ohrid?','Albania','Grecia','Bulgaria','Serbia','La UNESCO amplió en 2019 el sitio a la orilla albanesa.'],
+['El lago Ohrid es famoso por ser uno de los lagos más… de Europa.','Antiguos y profundos','Salados','Altos','Recientes','Tiene más de 200 especies que no viven en ningún otro sitio.']]},
+{k:'lt',n:'Lituania',c:'#6a8f2a',m:'Castillo de Trakai',q:[
+['¿En qué lago está la isla del castillo de Trakai?','El lago Galvė','El lago Peipus','El lago Saimaa','El lago Vänern','Es un castillo de ladrillo del siglo XIV al que se llega por un puente.'],
+['¿Cerca de qué ciudad está la Colina de las Cruces, con más de cien mil cruces?','Šiauliai','Kaunas','Klaipėda','Vilna','Los soviéticos la arrasaron varias veces, y las cruces siempre volvieron.'],
+['¿Qué cadena humana unió Vilna, Riga y Tallin el 23 de agosto de 1989?','La Vía Báltica','La Cadena del Norte','El Abrazo Hanseático','La Ruta del Ámbar','Más de un millón de personas se dieron la mano a lo largo de unos 600 km.'],
+['¿Qué estilo domina el casco antiguo de Vilna, Patrimonio de la Humanidad desde 1994?','El barroco','El modernismo','El brutalismo soviético','El mudéjar','Es una de las mayores ciudades barrocas al norte de los Alpes.']]},
+{k:'lv',n:'Letonia',c:'#7a1f2b',m:'Casa de los Cabezas Negras',q:[
+['¿En qué año se suele fechar la fundación de Riga por el obispo Alberto?','1201','1453','1050','1620','La mayoría de los historiadores acepta esa fecha.'],
+['¿Qué estilo arquitectónico ocupa cerca de un tercio de los edificios del centro de Riga?','El art nouveau','El gótico','El barroco','El brutalismo','Riga tiene una de las mayores colecciones de art nouveau del mundo.'],
+['¿Desde qué año es el centro histórico de Riga Patrimonio de la Humanidad?','1997','1979','2005','2015','La UNESCO destaca su art nouveau y sus casas de madera del siglo XIX.'],
+['¿Qué le pasó a la Casa de los Cabezas Negras de Riga en la Segunda Guerra Mundial?','Fue destruida y después reconstruida','Se convirtió en embajada','Se trasladó piedra a piedra a Alemania','No sufrió daños','Se volvió a inaugurar a finales de los años noventa.']]},
+{k:'lu',n:'Luxemburgo',c:'#2a6f9e',m:'Casamatas del Bock',q:[
+['Luxemburgo es el único… soberano que queda en el mundo. ¿Qué?','Gran ducado','Principado','Emirato','Condado','Lo gobierna un gran duque como monarca constitucional.'],
+['¿Qué son las casamatas del Bock, en la capital?','Túneles excavados en la roca','Torres de vigilancia','Puentes romanos','Bodegas de vino','Son Patrimonio de la Humanidad desde 1994.'],
+['¿En qué pueblo luxemburgués se firmó en 1985 el acuerdo para suprimir los controles en las fronteras de Europa?','Schengen','Vianden','Echternach','Clervaux','Se firmó a bordo del barco Princesse Marie-Astrid, en el río Mosela.'],
+['¿Qué tres países se tocan en Schengen?','Luxemburgo, Francia y Alemania','Luxemburgo, Bélgica y Francia','Luxemburgo, Alemania y Bélgica','Luxemburgo, Países Bajos y Alemania','Por eso fue el lugar elegido para la firma.']]},
+{k:'mc',n:'Mónaco',c:'#c8102e',m:'Palacio del Príncipe',q:[
+['¿Qué familia gobierna Mónaco desde 1297?','Los Grimaldi','Los Borbones','Los Saboya','Los Médici','Tomaron la roca de Mónaco a la república de Génova.'],
+['¿Qué actriz de Hollywood se casó en 1956 con el príncipe Rainiero III?','Grace Kelly','Audrey Hepburn','Rita Hayworth','Ava Gardner','La boda civil fue el 18 de abril y la religiosa, al día siguiente.'],
+['¿En qué año se corrió el primer Gran Premio de Mónaco?','1929','1950','1907','1966','Lo ganó William Grover-Williams con un Bugatti.'],
+['Mónaco es el segundo país más pequeño del mundo. ¿Cuál es el primero?','La Ciudad del Vaticano','San Marino','Liechtenstein','Malta','Mónaco mide unos 2 km²; el Vaticano, unos 0,44.']]},
+{k:'sm',n:'San Marino',c:'#3d8fc4',m:'Torres del monte Titano',q:[
+['Según la tradición, ¿en qué año se fundó San Marino?','301','1001','1291','1815','La fundó el cantero cristiano Marino, que le dio nombre.'],
+['San Marino presume de ser… del mundo.','La república más antigua','La monarquía más antigua','El país más alto','La isla más pequeña','También es uno de los estados soberanos más antiguos que siguen existiendo.'],
+['¿Cuántas torres fortificadas coronan los picos del monte Titano?','Tres','Dos','Cinco','Siete','Se llaman Guaita, Cesta y Montale.'],
+['¿Qué país rodea por completo a San Marino?','Italia','Francia','Suiza','Austria','Es, con el Vaticano, uno de los dos países enclavados dentro de Italia.']]},
+{k:'ad',n:'Andorra',c:'#1a4f9c',m:'Iglesias románicas del Pirineo',q:[
+['¿Quiénes son los dos jefes de Estado de Andorra?','El obispo de Urgel y el presidente de Francia','El rey de España y el presidente de Francia','El papa y el rey de España','Dos cónsules elegidos','Son los copríncipes, con poderes limitados.'],
+['Andorra la Vella, a unos 1.023 metros, es… de Europa.','La capital más alta','La capital más fría','La capital más antigua','La capital más poblada','Está en pleno Pirineo.'],
+['¿Cuál es la única lengua oficial de Andorra?','El catalán','El español','El francés','El occitano','Es el único país del mundo donde el catalán es la única lengua oficial.'],
+['¿En qué año aprobó Andorra la constitución que la define como coprincipado parlamentario?','1993','1978','1958','2001','Hasta entonces, sus instituciones venían de acuerdos medievales.']]},
+{k:'cy',n:'Chipre',c:'#c77a1e',m:'Roca de Afrodita',q:[
+['¿Qué capital es la última capital dividida de Europa?','Nicosia','Berlín','Bruselas','Sarajevo','Una zona de amortiguación de la ONU, la Línea Verde, cruza la ciudad.'],
+['Según el mito, ¿qué diosa nació de la espuma del mar junto a la roca de Petra tou Romiou?','Afrodita','Atenea','Hera','Artemisa','Por eso se la conoce como la Roca de Afrodita.'],
+['¿Por qué son famosos los restos de Pafos, Patrimonio de la Humanidad desde 1980?','Por sus mosaicos romanos','Por sus pirámides','Por sus castillos templarios','Por sus molinos de viento','Los suelos de mosaico de cuatro villas romanas son su gran atracción.'],
+['¿En qué año entró Chipre en la Unión Europea?','2004','1995','2013','1986','Entró el 1 de mayo de 2004, junto con otros nueve países.']]},
+{k:'ge',n:'Georgia',c:'#9b2335',m:'Iglesia de la Trinidad de Gergeti',q:[
+['Georgia tiene las pruebas más antiguas del mundo de algo muy suyo. ¿De qué?','De la elaboración de vino','De la elaboración de cerveza','De la fabricación de queso','Del cultivo del arroz','Se hallaron restos en vasijas neolíticas de hacia el 6000 a. C.'],
+['¿Qué antigua capital, centro de la Iglesia georgiana, es Patrimonio de la Humanidad desde 1994?','Mtsjeta','Batumi','Kutaisi','Gori','Allí están la catedral de Svetitsjoveli y el monasterio de Jvari.'],
+['¿A los pies de qué montaña se alza la iglesia de la Trinidad de Gergeti?','El Kazbek','El Elbrús','El Ararat','El Ushba','El Kazbek supera los 5.000 metros.'],
+['¿De qué siglo es la actual catedral de Svetitsjoveli, en Mtsjeta?','Del siglo XI','Del siglo XVIII','Del siglo V','Del siglo XIV','Fue durante siglos el templo más importante de Georgia.']]},
+{k:'am',n:'Armenia',c:'#b5541c',m:'Monasterio de Geghard',q:[
+['¿En qué año adoptó Armenia el cristianismo como religión oficial, antes que ningún otro Estado?','301','380','313','451','La mayoría de los historiadores lo atribuye al rey Tiridates III.'],
+['El monte Ararat, símbolo nacional de Armenia, ¿en qué país está hoy?','Turquía','Armenia','Irán','Georgia','Aparece en el centro del escudo de Armenia.'],
+['Ereván nació de la fortaleza urartea de Erebuni. ¿Cuándo se fundó?','En el 782 a. C.','En el 33 d. C.','En el 1050 d. C.','En el 300 a. C.','Ereván es una de las ciudades habitadas más antiguas del mundo.'],
+['¿Qué tiene de especial el monasterio de Geghard, Patrimonio desde 2000?','Parte está excavada en la roca','Flota sobre un lago','Es todo de madera','Está bajo el mar','Está tallado en la pared de la garganta del río Azat.']]},
+{k:'uz',n:'Uzbekistán',c:'#1d8fa1',m:'Registán de Samarcanda',q:[
+['¿Cuántas madrazas rodean la gran plaza del Registán, en Samarcanda?','Tres','Dos','Cinco','Siete','Ulugh Beg, Sher-Dor y Tilla-Kari forman sus tres fachadas.'],
+['¿Qué nieto de Tamerlán construyó la madraza más antigua del Registán?','Ulugh Beg','Babur','Kublai Kan','Solimán','La levantó entre 1417 y 1420. También fue un gran astrónomo.'],
+['¿Qué ciudad amurallada fue en 1990 el primer Patrimonio de la Humanidad de Uzbekistán?','Jiva','Bujará','Samarcanda','Taskent','Su recinto interior se llama Itchan Kala.'],
+['¿Qué conquistador hizo de Samarcanda su capital en el siglo XIV?','Tamerlán','Gengis Kan','Alejandro Magno','Atila','Samarcanda está en la UNESCO desde 2001 como «encrucijada de culturas».']]},
+{k:'mn',n:'Mongolia',c:'#2f6db5',m:'Ger en la estepa',q:[
+['¿En qué año fue proclamado Temuyín como Gengis Kan?','1206','1066','1492','1368','Una gran asamblea de jefes, el kurultái, le dio el título.'],
+['¿Qué capital es la más fría del mundo por temperatura media anual?','Ulán Bator','Moscú','Reikiavik','Ottawa','Su media anual está por debajo de cero.'],
+['¿Cómo se llamaba Gengis Kan antes de recibir ese título?','Temuyín','Kublai','Tamerlán','Batu','Unió a los pueblos de la estepa y fundó el Imperio mongol.'],
+['¿Entre qué dos países está encerrada Mongolia?','Rusia y China','China y Kazajistán','Rusia y Kazajistán','China e India','Es uno de los mayores países del mundo sin salida al mar.']]},
+{k:'pk',n:'Pakistán',c:'#1e6b3a',m:'Mezquita Badshahi',q:[
+['Mohenjo-daro fue una de las mayores ciudades de una gran civilización antigua. ¿Cuál?','La del valle del Indo','La persa','La maurya','La mogol','En 1980 fue el primer Patrimonio de la Humanidad del sur de Asia.'],
+['¿Qué montaña, en la frontera de Pakistán con China, es la segunda más alta del mundo?','El K2','El Nanga Parbat','El Kangchenjunga','El Lhotse','Mide unos 8.611 metros.'],
+['¿Qué emperador mogol mandó construir la mezquita Badshahi de Lahore?','Aurangzeb','Akbar','Sha Jahan','Babur','Se levantó a principios de la década de 1670, frente al fuerte de Lahore.'],
+['¿En qué ciudad está la mezquita Badshahi?','Lahore','Karachi','Islamabad','Peshawar','Lahore fue una de las grandes ciudades del Imperio mogol.']]},
+{k:'bt',n:'Bután',c:'#d9822b',m:'Nido del Tigre (Paro Taktsang)',q:[
+['¿Qué índice antepone Bután al producto interior bruto?','La Felicidad Nacional Bruta','El Índice de Paz Global','El Índice de Desarrollo Humano','La Riqueza Forestal Neta','La idea la planteó el cuarto rey en los años setenta y está en su constitución.'],
+['Según la leyenda, ¿cómo llegó Gurú Rinpoche a la cueva del Nido del Tigre?','A lomos de una tigresa','En un elefante blanco','Volando en una alfombra','Trepando con cuerdas de seda','De ahí el nombre del monasterio.'],
+['¿En qué año se construyó el monasterio del Nido del Tigre, colgado de un acantilado?','1692','1192','1892','1492','Un incendio lo arrasó en 1998 y se restauró tal como era.'],
+['Bután es famoso por tener una huella de carbono…','Negativa: absorbe más CO2 del que emite','Igual que la de Europa','La más alta de Asia','Imposible de medir','Lo logra gracias a sus bosques y a la energía hidroeléctrica.']]},
+{k:'mv',n:'Maldivas',c:'#1aa0a8',m:'Atolones de coral',q:[
+['¿Qué récord tiene Maldivas?','Es el país más bajo del mundo','Es el país más llano de Asia','Es el país más lluvioso','Es el país con más volcanes','Su altura media es de aproximadamente metro y medio sobre el mar.'],
+['¿En cuántos atolones naturales se agrupan sus unas 1.190 islas de coral?','26','7','112','3','Solo unas 200 islas están habitadas.'],
+['¿Cuál es la capital de Maldivas?','Malé','Colombo','Port Louis','Victoria','En ella vive cerca de un tercio de la población del país.'],
+['¿Qué parte de Maldivas está a menos de un metro sobre el nivel del mar?','Alrededor del 80 %','Alrededor del 10 %','La mitad','Ninguna','Por eso la subida del mar es su gran amenaza.']]},
+{k:'tw',n:'Taiwán',c:'#1f5fa8',m:'Taipei 101',q:[
+['¿Qué rascacielos le quitó a Taipei 101 el récord de edificio más alto del mundo?','El Burj Khalifa','Las Torres Petronas','La Shanghai Tower','El One World Trade Center','Taipei 101 fue el más alto desde su inauguración en 2004.'],
+['¿Qué nombre dieron los navegantes portugueses a Taiwán en el siglo XVI?','Ilha Formosa','Ilha Verde','Terra Nova','Ilha Bela','En Occidente se la llamó Formosa hasta mediados del siglo XX.'],
+['¿En qué año se inauguró Taipei 101?','2004','1994','2012','1999','Abrió el 31 de diciembre de 2004.'],
+['¿Qué significa «formosa» en portugués?','Hermosa','Verde','Lejana','Montañosa','Según la tradición, los marineros quedaron prendados de sus montañas verdes.']]},
+{k:'ir',n:'Irán',c:'#0f7b6c',m:'Persépolis',q:[
+['¿Qué rey persa empezó a construir Persépolis hacia el 518 a. C.?','Darío I','Ciro el Grande','Jerjes','Artajerjes','Fue la capital ceremonial del Imperio aqueménida.'],
+['¿Quién saqueó e incendió Persépolis en el 330 a. C.?','Alejandro Magno','Julio César','Gengis Kan','Aníbal','Sus ruinas son Patrimonio de la Humanidad desde 1979.'],
+['¿Qué sah mandó construir la gran plaza Naqsh-e Jahan de Isfahán?','Abás I','Reza Pahlavi','Nader Sah','Ismail I','La plaza mide unos 512 por 163 metros.'],
+['¿Qué dice un famoso refrán persa sobre Isfahán?','Que es la mitad del mundo','Que es la puerta de Asia','Que nunca duerme','Que es la ciudad de las rosas','En persa: «Esfahan nesf-e jahan».'],
+['¿Qué pidió en 1935 el sah Reza a los demás países?','Que llamaran «Irán» a Persia','Que reconocieran su independencia','Que cerraran sus embajadas','Que dejaran de comprar su petróleo','«Irán» era el nombre que el país usaba para sí mismo.']]},
+{k:'il',n:'Israel',c:'#1d4ea0',m:'Masada',q:[
+['¿Quién mandó construir el palacio-fortaleza de Masada?','Herodes el Grande','El rey Salomón','El rey David','El emperador Tito','Según Josefo, se levantó entre el 37 y el 31 a. C.'],
+['¿Qué ejército asedió Masada en el año 73?','El romano','El babilonio','El persa','El egipcio','Sus campamentos y su rampa de asedio son de los mejor conservados.'],
+['¿Desde qué año es Masada Patrimonio de la Humanidad?','2001','1979','1990','2015','Domina el desierto de Judea junto al mar Muerto.'],
+['¿Qué lugar, a unos 430 metros bajo el nivel del mar, es la tierra firme más baja del planeta?','La orilla del mar Muerto','El valle de la Muerte','La depresión de Danakil','El lago Assal','Su nivel baja cada año, así que la cifra cambia con el tiempo.']]},
+{k:'lb',n:'Líbano',c:'#2e7d32',m:'Templo de Baco en Baalbek',q:[
+['¿A qué dios romano está dedicado uno de los templos mejor conservados de Baalbek?','Baco','Marte','Neptuno','Vulcano','Baalbek es Patrimonio de la Humanidad desde 1984.'],
+['¿Qué ciudad libanesa lleva unos 8.000 años de construcción ininterrumpida, desde una aldea de pescadores?','Biblos','Beirut','Trípoli','Yunie','También es Patrimonio de la Humanidad desde 1984.'],
+['¿Qué árbol aparece en la bandera del Líbano?','El cedro','El olivo','La palmera','El pino','Aún quedan cedros antiguos en el Bosque de los Cedros de Dios.'],
+['¿En qué valle está el Bosque de los Cedros de Dios, Patrimonio de la Humanidad?','El valle de Qadisha','El valle de la Becá','El valle del Jordán','El valle del Litani','Es uno de los últimos restos de los bosques antiguos de cedro.']]},
+{k:'om',n:'Omán',c:'#a3324a',m:'Gran Mezquita del Sultán Qabús',q:[
+['¿Qué tiene de especial la sala de oración de la Gran Mezquita del Sultán Qabús?','Una de las mayores alfombras tejidas a mano del mundo','Un techo de cristal que se abre','Un suelo de oro macizo','Un acuario bajo el suelo','La alfombra mide unos 70 por 60 metros.'],
+['¿En qué año se inauguró la Gran Mezquita del Sultán Qabús?','2001','1971','1985','2015','El sultán la encargó en 1992.'],
+['¿Qué fortaleza fue en 1987 el primer Patrimonio de la Humanidad de Omán?','El fuerte de Bahla','El fuerte de Nizwa','El fuerte de Jalali','El fuerte de Mutrah','Estuvo en la lista en peligro y se reabrió tras restaurarse.'],
+['¿Qué producto aromático dio fama a la región de Dofar, en la UNESCO desde 2000?','El incienso','El azafrán','La canela','La vainilla','El sitio incluye árboles de incienso y antiguos puertos caravaneros.']]},
+{k:'sa',n:'Arabia Saudí',c:'#1b6b45',m:'Tumbas nabateas de Hegra',q:[
+['¿Qué ciudad nabatea fue en 2008 el primer Patrimonio de la Humanidad de Arabia Saudí?','Hegra','Petra','Palmira','Ubar','Es el mayor yacimiento nabateo al sur de Petra.'],
+['¿En qué año se proclamó el Reino de Arabia Saudí?','1932','1918','1948','1971','Lo unificó Abdulaziz ibn Saud.'],
+['¿Qué barrio de adobe, hoy en la UNESCO, fue la primera capital de la dinastía saudí?','At-Turaif, en Diriyah','Al-Balad, en Yeda','Al-Ula','Tabuk','Está a las afueras de Riad y entró en la lista en 2010.'],
+['¿Qué puerto del mar Rojo es conocido como la «puerta de La Meca»?','Yeda','Dammam','Mascate','Áqaba','Su casco histórico es Patrimonio de la Humanidad desde 2014.']]},
+{k:'qa',n:'Catar',c:'#7a1e3a',m:'Museo de Arte Islámico',q:[
+['¿Qué fue Catar en 2022 por primera vez en la historia?','El primer país árabe en organizar un Mundial de fútbol','El primer país en ir a Marte','La sede de unos Juegos Olímpicos','El país más poblado del Golfo','El Mundial se jugó entre noviembre y diciembre de 2022.'],
+['¿Qué arquitecto diseñó el Museo de Arte Islámico de Doha, inaugurado en 2008?','I. M. Pei','Zaha Hadid','Norman Foster','Frank Gehry','Fue el último gran edificio de este ganador del Pritzker.'],
+['¿En qué se inspira la forma del Museo Nacional de Catar, de Jean Nouvel?','En la rosa del desierto','En una duna','En un velero','En una perla','Es un cristal mineral que se forma en el desierto catarí.'],
+['¿Qué antigua ciudad costera fue en 2013 el primer Patrimonio de la Humanidad de Catar?','Al Zubarah','Lusail','Al Wakra','Al Khor','Fue un gran puerto de perlas y comercio.']]},
+{k:'ke',n:'Kenia',c:'#a3361f',m:'Casco antiguo de Lamu',q:[
+['¿Quién fue el primer líder de Kenia tras la independencia?','Jomo Kenyatta','Nelson Mandela','Julius Nyerere','Kwame Nkrumah','Fue primer ministro y, desde 1964, presidente.'],
+['¿En qué año se independizó Kenia del Reino Unido?','1963','1957','1975','1980','Fue el 12 de diciembre de 1963.'],
+['¿Qué ciudad keniana es, según la UNESCO, el asentamiento suajili más antiguo y mejor conservado de África oriental?','Lamu','Mombasa','Nairobi','Malindi','Sus casas son de piedra de coral y madera de manglar.'],
+['¿Qué animales protagonizan la gran migración entre el Masái Mara y el Serengueti?','Los ñus','Los elefantes','Las jirafas','Los flamencos','Es la mayor migración de mamíferos de la Tierra.']]},
+{k:'tz',n:'Tanzania',c:'#1f7a6d',m:'Kilimanjaro',q:[
+['¿Cuánto mide el Kilimanjaro, la montaña más alta de África?','5.895 metros','4.810 metros','6.190 metros','7.010 metros','Es la montaña aislada más alta del mundo.'],
+['¿Cómo se llama la cumbre del Kilimanjaro?','Pico Uhuru','Pico Lenana','Pico Batian','Pico Margherita','Está en el cono volcánico del Kibo.'],
+['¿En qué isla tanzana está Stone Town, famosa por sus puertas de madera talladas?','Zanzíbar','Madagascar','Mauricio','Socotra','Es Patrimonio de la Humanidad desde 2000.'],
+['¿Qué parque tanzano comparte con Kenia la gran migración de ñus?','El Serengueti','El Kruger','El Etosha','El Chobe','Los ñus recorren un circuito de unos 800 km cada año.']]},
+{k:'et',n:'Etiopía',c:'#3a7d2c',m:'Iglesias de Lalibela',q:[
+['¿Qué tienen de especial las iglesias de Lalibela?','Están talladas en la roca viva','Son de madera','Están bajo el agua','Son de cristal','Se atribuyen al rey Lalibela, de hacia el año 1200, y están en la UNESCO desde 1978.'],
+['¿A qué país europeo venció Etiopía en la batalla de Adua, en 1896?','Italia','Reino Unido','Francia','Alemania','La victoria del emperador Menelik II salvó la independencia del país.'],
+['¿Cuántos meses tiene el calendario etíope?','13','12','10','14','Doce meses de 30 días y uno de solo 5 o 6 días.'],
+['¿Desde qué ciudad se devolvió en 2005 el gran obelisco de Aksum?','Roma','Londres','París','Berlín','Se lo había llevado la Italia de Mussolini en 1937.']]},
+{k:'tn',n:'Túnez',c:'#c0392b',m:'Anfiteatro de El Jem',q:[
+['¿Qué potencia destruyó Cartago en el 146 a. C.?','Roma','Grecia','Persia','Egipto','Fue al final de la Tercera Guerra Púnica, con Escipión Emiliano.'],
+['¿Qué monumento de El Jem es el mayor de su tipo en el norte de África?','Un anfiteatro romano','Una pirámide','Una mezquita','Un faro','Se inspiró en el Coliseo de Roma.'],
+['¿En qué siglo se construyó el anfiteatro de El Jem?','En el siglo III d. C.','En el siglo I a. C.','En el siglo VII d. C.','En el siglo XII d. C.','Es Patrimonio de la Humanidad desde 1979.'],
+['¿Qué saga de cine rodó en Matmata la casa de Luke Skywalker en el planeta Tatooine?','Star Wars','Indiana Jones','Dune','El señor de los anillos','El decorado es hoy el hotel Sidi Driss.']]},
+{k:'sn',n:'Senegal',c:'#1e8449',m:'Isla de Gorée',q:[
+['¿Qué recuerda sobre todo hoy la isla de Gorée?','La trata de esclavos','La llegada de Colón','Una batalla napoleónica','Un naufragio','Es uno de los grandes lugares de memoria de África.'],
+['¿En qué año entró Gorée en la lista del Patrimonio de la Humanidad?','1978','1992','2004','1965','Fue uno de los primeros sitios de África en la lista.'],
+['¿Cómo se llama el museo de Gorée famoso por su «puerta del no retorno»?','La Casa de los Esclavos','El Fuerte de la Libertad','La Torre del Mar','La Casa del Gobernador','Se abrió como museo en 1962. Los historiadores discuten su papel real en la trata.'],
+['¿Frente a qué ciudad está la isla de Gorée?','Dakar','Saint-Louis','Banjul','Bamako','Está a pocos minutos en barco de la capital de Senegal.']]},
+{k:'na',n:'Namibia',c:'#c2571a',m:'Dunas de Sossusvlei',q:[
+['¿Qué desierto, que da nombre al país, quizá sea el más antiguo del mundo?','El Namib','El Kalahari','El Sáhara','El Gobi','Lleva entre 55 y 80 millones de años de clima árido o semiárido.'],
+['¿Qué es Deadvlei, cerca de Sossusvlei?','Una hondonada de arcilla con árboles muertos','Un lago salado','Un cañón','Un volcán','La rodean algunas de las dunas rojas más altas del mundo.'],
+['¿De qué país se independizó Namibia en 1990?','Sudáfrica','Alemania','Reino Unido','Portugal','Lo logró tras 25 años de lucha armada.'],
+['¿Qué país europeo colonizó Namibia con el nombre de «África del Sudoeste»?','Alemania','Portugal','Francia','Bélgica','Sudáfrica tomó el control en 1915, durante la Primera Guerra Mundial.']]},
+{k:'mg',n:'Madagascar',c:'#3f8a3c',m:'Avenida de los Baobabs',q:[
+['¿Qué animales solo viven en estado salvaje en Madagascar?','Los lémures','Los koalas','Los orangutanes','Los perezosos','Hay alrededor de un centenar de especies.'],
+['¿Cerca de qué ciudad está la famosa Avenida de los Baobabs?','Morondava','Antananarivo','Toamasina','Nosy Be','Está en la costa oeste de la isla.'],
+['¿Qué colina sagrada, residencia de los reyes merina, es Patrimonio de la Humanidad desde 2001?','Ambohimanga','Isalo','Tsingy','Andasibe','Fue el primer sitio cultural de Madagascar en la lista.'],
+['¿Qué país europeo colonizó Madagascar y exilió a la familia real en 1897?','Francia','Reino Unido','Portugal','Países Bajos','Madagascar se independizó en 1960.']]},
+{k:'zw',n:'Zimbabue',c:'#a7471d',m:'Gran Zimbabue',q:[
+['¿Qué significa, según la explicación más extendida, el nombre «Zimbabue» en lengua shona?','Casas de piedra','Río grande','Tierra roja','Montaña sagrada','Hace referencia a las ruinas de Gran Zimbabue, en la UNESCO desde 1986.'],
+['¿Qué figura de la bandera de Zimbabue procede de esculturas halladas en Gran Zimbabue?','Un pájaro','Un león','Un elefante','Una estrella','Se inspira en unos pájaros tallados en esteatita.'],
+['¿Cómo se llaman en lengua local las cataratas Victoria?','Mosi-oa-Tunya, «el humo que truena»','Kalambo, «el agua que cae»','Tugela, «la sorprendente»','Nyiragongo, «la que grita»','Zimbabue y Zambia las comparten.'],
+['¿Qué explorador fue el primer europeo en ver las cataratas Victoria, en 1855?','David Livingstone','Henry Morton Stanley','Richard Burton','John Speke','Les puso el nombre de la reina Victoria.']]},
+{k:'gh',n:'Ghana',c:'#b8860b',m:'Castillo de Cape Coast',q:[
+['¿Qué fue Ghana en 1957?','La primera colonia del África subsahariana en independizarse','El primer país africano en ir al Mundial','La primera república de África','El último país colonizado de África','Se independizó el 6 de marzo de 1957.'],
+['¿Quién llevó a Ghana a la independencia?','Kwame Nkrumah','Jomo Kenyatta','Nelson Mandela','Léopold Senghor','Después fue su primer presidente.'],
+['¿Cómo se llamaba la colonia británica antes de ser Ghana?','Costa de Oro','Costa de Marfil','Costa de los Esclavos','Costa de la Pimienta','Tomó el nombre del antiguo reino de Ghana.'],
+['¿Qué récord tiene el lago Volta, en Ghana?','Es uno de los mayores lagos artificiales del mundo','Es el lago más profundo de África','Es el lago más salado','Es el lago más alto del mundo','Ocupa unos 8.500 km².']]},
+{k:'co',n:'Colombia',c:'#c9971a',m:'Murallas de Cartagena',q:[
+['¿Qué ciudad colombiana tiene el conjunto de fortificaciones más completo de Sudamérica?','Cartagena de Indias','Santa Marta','Bogotá','Medellín','Su ciudad amurallada fue en 1984 el primer Patrimonio de la Humanidad de Colombia.'],
+['¿En qué pueblo nació Gabriel García Márquez, modelo de Macondo?','Aracataca','Mompox','Barichara','Villa de Leyva','Nació allí el 6 de marzo de 1927.'],
+['¿En qué año ganó García Márquez el Nobel de Literatura?','1982','1967','1990','1971','En 1967 había publicado «Cien años de soledad».'],
+['La Ciudad Perdida (Teyuna), en la Sierra Nevada de Santa Marta, es más antigua que…','Machu Picchu','Las pirámides de Egipto','Stonehenge','La Gran Muralla','Se fundó hacia el año 800, siglos antes que Machu Picchu.']]},
+{k:'cu',n:'Cuba',c:'#2350a0',m:'La Habana Vieja',q:[
+['¿Desde qué año es La Habana Vieja Patrimonio de la Humanidad?','1982','1959','2000','1975','Fue el primer sitio de Cuba en la lista.'],
+['¿Qué incluye la declaración de la UNESCO además del casco antiguo de La Habana?','Su sistema de fortificaciones','Las playas de Varadero','El valle de Viñales','La Sierra Maestra','Entre ellas está la fortaleza de La Cabaña.'],
+['¿Qué cultivo hizo rica a Trinidad y a su Valle de los Ingenios?','La caña de azúcar','El café','El tabaco','El cacao','Son Patrimonio de la Humanidad desde 1988.'],
+['¿Qué día huyó Batista y triunfó la Revolución cubana?','El 1 de enero de 1959','El 26 de julio de 1953','El 1 de mayo de 1961','El 13 de agosto de 1926','En Cuba se celebra cada 1 de enero.']]},
+{k:'ec',n:'Ecuador',c:'#1f6fb2',m:'Islas Galápagos',q:[
+['¿Qué dos lugares de Ecuador fueron los números 1 y 2 de la lista del Patrimonio Mundial, en 1978?','Galápagos y Quito','Cuenca y Quito','Galápagos y Cuenca','Quito y el Cotopaxi','Galápagos fue el primer sitio natural y Quito, uno de los dos primeros centros históricos.'],
+['¿Qué montaña ecuatoriana tiene la cima más alejada del centro de la Tierra?','El Chimborazo','El Cotopaxi','El Everest','El Aconcagua','La Tierra se ensancha en el ecuador, y el Chimborazo está casi encima.'],
+['¿Sobre qué ruinas fundaron los españoles Quito en 1534?','Las de una ciudad inca','Las de un templo maya','Las de un fuerte portugués','Las de una ciudad azteca','Su casco antiguo es de los mejor conservados de América.'],
+['¿A qué distancia aproximada de la costa están las islas Galápagos?','Unos 1.000 km','Unos 100 km','Unos 3.000 km','Unos 20 km','Son 19 islas volcánicas en el Pacífico.']]},
+{k:'bo',n:'Bolivia',c:'#b03a2e',m:'Salar de Uyuni',q:[
+['¿Qué récord tiene el salar de Uyuni?','Es el mayor desierto de sal del mundo','Es el lago más profundo de América','Es el volcán más alto','Es el desierto más seco','Ocupa más de 10.000 km².'],
+['¿Con qué país comparte Bolivia el lago Titicaca?','Perú','Chile','Argentina','Brasil','Se dice que es el lago navegable más alto del mundo.'],
+['¿Cuál es la capital constitucional de Bolivia?','Sucre','La Paz','Cochabamba','Santa Cruz','La Paz es la sede del Gobierno.'],
+['¿Qué gran ciudad prehispánica de Bolivia es Patrimonio de la Humanidad desde 2000?','Tiahuanaco','Chan Chan','Caral','Teotihuacán','Vivió su apogeo entre los años 500 y 900.']]},
+{k:'uy',n:'Uruguay',c:'#3a7bd5',m:'Colonia del Sacramento',q:[
+['¿Quién ganó el primer Mundial de fútbol, jugado en 1930?','Uruguay','Argentina','Brasil','Italia','Uruguay fue también el organizador.'],
+['¿En qué estadio se jugó la primera final de un Mundial?','El estadio Centenario','Maracaná','La Bombonera','El estadio Azteca','Está en Montevideo. Uruguay ganó 4-2 a Argentina.'],
+['¿Qué país fundó Colonia del Sacramento en 1680?','Portugal','España','Francia','Países Bajos','La fundó el portugués Manuel Lobo, frente a Buenos Aires.'],
+['¿Desde qué año es el barrio histórico de Colonia Patrimonio de la Humanidad?','1995','1978','2010','1984','Mezcla trazado portugués y español.']]},
+{k:'cr',n:'Costa Rica',c:'#1d7d4e',m:'Esferas de piedra del Diquís',q:[
+['¿Qué abolió Costa Rica en 1948?','El ejército','La monarquía','La pena de muerte','El impuesto sobre la renta','José Figueres lo hizo simbólicamente a golpe de mazo contra un muro del cuartel.'],
+['¿En qué se convirtió el Cuartel Bellavista de San José tras abolirse el ejército?','En el Museo Nacional','En el Parlamento','En una universidad','En un hospital','Allí fue donde Figueres golpeó el muro en 1948.'],
+['¿Qué misteriosos objetos precolombinos del Diquís son Patrimonio de la Humanidad desde 2014?','Unas esferas de piedra','Unas cabezas colosales','Unos geoglifos','Unas momias','Fue el primer sitio cultural de Costa Rica en la lista.'],
+['¿Cuánto miden las mayores esferas de piedra del Diquís?','Unos 2,5 metros de diámetro','Unos 30 centímetros','Unos 10 metros','Unos 5 centímetros','Son hoy un símbolo nacional.']]},
+{k:'pa',n:'Panamá',c:'#1b4f8c',m:'Canal de Panamá',q:[
+['¿En qué año se abrió el canal de Panamá?','1914','1869','1903','1936','Se abrió el 15 de agosto de 1914 con el paso del barco Ancón.'],
+['¿Cuándo pasó el canal a manos de Panamá?','El 31 de diciembre de 1999','El 1 de enero de 1980','El 15 de agosto de 1964','El 3 de noviembre de 1903','Hasta entonces lo controlaba Estados Unidos.'],
+['¿Qué es Panamá Viejo, fundado en 1519?','El primer asentamiento europeo de la costa americana del Pacífico','El primer puerto inca','Una fortaleza pirata','La primera iglesia de América','Lo fundó Pedro Arias Dávila.'],
+['¿Qué pirata saqueó Panamá Viejo en 1671?','Henry Morgan','Francis Drake','Barbanegra','Jean Lafitte','Después la ciudad se trasladó al actual Casco Viejo.']]},
+{k:'gt',n:'Guatemala',c:'#2a7ab0',m:'Templos de Tikal',q:[
+['¿Qué civilización construyó Tikal?','La maya','La azteca','La inca','La olmeca','Fue capital de uno de los reinos mayas más poderosos.'],
+['¿En qué año un terremoto destruyó Antigua Guatemala, la vieja capital?','1773','1917','1541','1690','Por eso sus edificios barrocos se conservan hoy como ruinas.'],
+['Tras el terremoto, ¿qué ciudad pasó a ser la capital?','Ciudad de Guatemala','Quetzaltenango','Cobán','Flores','El traslado se hizo en 1776.'],
+['¿Cuántos volcanes se alzan junto al lago Atitlán?','Tres','Uno','Siete','Diez','San Pedro, Tolimán y Atitlán.']]},
+{k:'do',n:'República Dominicana',s:'R. Dominicana',c:'#b02a37',m:'Catedral Primada de América',q:[
+['¿Qué tuvo Santo Domingo antes que ninguna otra ciudad de América?','La primera catedral, hospital y universidad','El primer rascacielos','El primer ferrocarril','El primer puerto inca','Su Ciudad Colonial es Patrimonio de la Humanidad desde 1990.'],
+['¿Cómo se llama la catedral de Santo Domingo, la más antigua de América que sigue en pie?','Santa María la Menor','Nuestra Señora de Guadalupe','San Juan Bautista','Santa Lucía','Se empezó en 1504 y se terminó en 1550.'],
+['¿Con qué país comparte isla la República Dominicana?','Haití','Cuba','Jamaica','Puerto Rico','Colón llegó a la isla, que llamó La Española, en 1492.'],
+['Santo Domingo es la ciudad europea habitada sin interrupción más antigua de…','América','África','Asia','Oceanía','Se fundó a finales del siglo XV.']]},
+{k:'jm',n:'Jamaica',c:'#1e7b34',m:'Port Royal',q:[
+['¿Qué música jamaicana es Patrimonio Cultural Inmaterial de la Humanidad desde 2018?','El reggae','El calipso','La salsa','El merengue','Nació a finales de los años sesenta en los barrios del oeste de Kingston.'],
+['¿Qué ciudad jamaicana, llamada «la más rica y malvada del mundo», se hundió en un terremoto en 1692?','Port Royal','Kingston','Montego Bay','Ocho Ríos','Era un refugio de piratas.'],
+['¿En qué año se independizó Jamaica del Reino Unido?','1962','1948','1975','1983','Fue el 6 de agosto de 1962.'],
+['¿Qué famoso café solo puede llamarse así si procede de una zona de montaña concreta de Jamaica?','Blue Mountain','Kona','Geisha','Arábica de Moca','Su clima frío y lluvioso le da su sabor.']]},
+{k:'ws',n:'Samoa',c:'#2b5fa6',m:'Vailima, casa de Stevenson',q:[
+['¿Qué día se saltó Samoa por completo al cambiar de lado la línea internacional de cambio de fecha?','El viernes 30 de diciembre de 2011','El 29 de febrero de 2000','El 1 de enero de 2001','El 31 de diciembre de 1999','Pasaron directamente del jueves 29 al sábado 31.'],
+['¿Por qué Samoa cambió de lado de la línea de cambio de fecha?','Para comerciar mejor con Australia, Nueva Zelanda y Asia','Para recibir antes el Año Nuevo por turismo','Por un error en los mapas','Por orden de la ONU','La vecina Samoa Americana se quedó en el lado americano.'],
+['¿Qué escritor escocés, autor de «La isla del tesoro», murió en Samoa en 1894?','Robert Louis Stevenson','Jack London','Herman Melville','Joseph Conrad','Su casa de Vailima es hoy un museo y está enterrado en el monte Vaea.'],
+['¿Cómo llamaban los samoanos a Robert Louis Stevenson?','Tusitala','Matai','Aliʻi','Palagi','Significa «el que cuenta historias».']]},
+{k:'pg',n:'Papúa Nueva Guinea',s:'Papúa N. G.',c:'#b22d2d',m:'Sitio agrícola de Kuk',q:[
+['¿Qué récord tiene Papúa Nueva Guinea?','Ser uno de los países con más lenguas del mundo','Tener el volcán más alto de Oceanía','Ser el país más lluvioso','Tener la playa más larga','Se hablan más de 800 lenguas.'],
+['¿Qué es Kuk, el único Patrimonio de la Humanidad de Papúa Nueva Guinea?','Un antiquísimo sitio agrícola en unos pantanos','Una ciudad colonial','Un templo budista','Un fuerte británico','Entró en la lista en 2008.'],
+['¿Cuántos años de agricultura muestran las pruebas halladas en Kuk?','Entre 7.000 y 10.000 años','Unos 500 años','Unos 1.000 años','Más de un millón de años','Es uno de los pocos lugares donde la agricultura nació de forma independiente.'],
+['¿Con qué país comparte Papúa Nueva Guinea la isla de Nueva Guinea?','Indonesia','Australia','Filipinas','Malasia','Nueva Guinea es una de las islas más grandes del mundo.']]},
+{k:'vu',n:'Vanuatu',c:'#cc8a1c',m:'Torre del salto de Pentecostés',q:[
+['¿Qué ritual de la isla de Pentecostés se considera el origen del puenting?','El salto desde torres atado con lianas','La pesca con lanza','Las carreras de canoas','Los bailes con fuego','Los hombres saltan desde torres de madera de 20 a 30 metros.'],
+['¿Qué volcán de la isla de Tanna está en erupción casi continua desde que lo vio el capitán Cook en 1774?','El Yasur','El Krakatoa','El Etna','El Kilauea','Se le considera uno de los volcanes activos más accesibles del mundo.'],
+['¿Qué dos países gobernaron juntos Vanuatu hasta 1980?','Reino Unido y Francia','España y Portugal','Australia y Nueva Zelanda','Países Bajos y Alemania','Era un condominio. La independencia llegó el 30 de julio de 1980.'],
+['¿Cómo se llamaba Vanuatu antes de su independencia?','Nuevas Hébridas','Nueva Caledonia','Islas Salomón','Islas de la Sociedad','El primer jefe de gobierno, Walter Lini, era de Pentecostés.']]},
+{k:'to',n:'Tonga',c:'#a01d2a',m:'Trilito Haʻamonga ʻa Maui',q:[
+['¿Qué distingue a Tonga del resto de naciones del Pacífico?','Es la única que nunca fue colonizada','Es la única república','Es la más poblada','Es la única sin playas','Fue protectorado británico de 1900 a 1970 sin perder su soberanía.'],
+['¿Qué nombre puso el capitán James Cook a las islas Tonga?','Islas de los Amigos','Islas del Tesoro','Islas Afortunadas','Islas del Sur','Lo hizo por la buena acogida que recibió.'],
+['¿De qué está hecho el trilito Haʻamonga ʻa Maui, de hacia el año 1300?','De tres grandes bloques de piedra de coral','De madera de cocotero','De hierro fundido','De ladrillos de barro','Cada bloque pesa más de 40 toneladas.'],
+['¿Qué forma de gobierno tiene Tonga?','Una monarquía','Una república','Una teocracia','Un protectorado francés','Es el único reino que queda en la Polinesia.']]}
 ];
 const WK=Object.fromEntries(W.map(c=>[c.k,c]));
 
@@ -502,11 +764,77 @@ lk:(i,c)=>`<g fill="${i}"><path d="M8 56L10 30Q12 12 30 10Q48 12 50 30L52 56Z"/>
 nz:(i,c)=>`<g fill="${i}">${[0,1,2,3,4,5,6,7].map(j=>{const y=52-j*6,l=17-j*1.8;return `<path d="M30 ${y}Q${30-l} ${y-2} ${30-l-2} ${y-7}Q${30-l/2} ${y-6} 30 ${y-3}Z"/><path d="M30 ${y}Q${30+l} ${y-2} ${30+l+2} ${y-7}Q${30+l/2} ${y-6} 30 ${y-3}Z"/>`}).join('')}<rect x="29" y="4" width="2" height="52"/></g>`,
 fj:(i,c)=>`<g fill="${i}"><path d="M0 56H60V50H0Z" opacity=".5"/><path d="M8 50V40H30V50Z"/><path d="M3 41L19 25L35 41Z"/><path d="M46 18Q36 12 30 18Q38 15 46 18Q44 8 38 5Q46 9 46 18Q52 7 58 10Q50 12 46 18Q56 16 58 24Q52 18 46 18Z"/></g><path d="M44 50Q42 30 46 18" stroke="${i}" stroke-width="2.4" fill="none"/><path d="M16 50V44H22V50Z" fill="${c}"/>`,
 bn:(i,c)=>`<g fill="${i}"><rect x="0" y="50" width="60" height="6" opacity=".45"/><rect x="12" y="34" width="32" height="16"/><path d="M16 34Q16 18 28 18Q40 18 40 34Z"/><rect x="27" y="10" width="2" height="9"/><rect x="47" y="8" width="5" height="42"/><path d="M46.5 8L49.5 1L52.5 8Z"/></g><g fill="${c}">${[16,22,34,40].map(x=>`<path d="M${x} 50V42Q${x+1.5} 39 ${x+3} 42V50Z"/>`).join('')}</g>`,
-tl:(i,c)=>`<g fill="${i}"><path d="M0 56Q30 40 60 56Z" opacity=".6"/><rect x="28" y="12" width="4" height="34"/><rect x="14" y="16" width="32" height="4" rx="2"/><circle cx="30" cy="9" r="3.4"/><path d="M26 46H34L36 50H24Z"/><path d="M24 20L28 42H32L36 20Z" opacity=".85"/></g>`
+tl:(i,c)=>`<g fill="${i}"><path d="M0 56Q30 40 60 56Z" opacity=".6"/><rect x="28" y="12" width="4" height="34"/><rect x="14" y="16" width="32" height="4" rx="2"/><circle cx="30" cy="9" r="3.4"/><path d="M26 46H34L36 50H24Z"/><path d="M24 20L28 42H32L36 20Z" opacity=".85"/></g>`,
+sk:(i,c)=>`<g fill="${i}"><path d="M0 56L14 40L26 46L40 34L60 48V56Z" opacity=".55"/><rect x="10" y="26" width="10" height="16"/><rect x="22" y="18" width="10" height="24"/><rect x="34" y="28" width="16" height="14"/><path d="M9 26L15 20L21 26Z"/><path d="M21 18L27 10L33 18Z"/></g><g fill="${c}"><rect x="25" y="24" width="4" height="6" rx="2"/><rect x="13" y="31" width="3" height="5" rx="1.5"/><rect x="38" y="32" width="3" height="5"/><rect x="44" y="32" width="3" height="5"/></g>`,
+bg:(i,c)=>`<g fill="${i}"><rect x="4" y="34" width="52" height="20"/><path d="M2 34L30 26L58 34Z"/><path d="M20 26Q20 12 30 12Q40 12 40 26Z"/><rect x="29" y="4" width="2" height="9"/><rect x="26" y="7" width="8" height="2"/></g><g fill="${c}">${[8,16,24,32,40,48].map(x=>`<path d="M${x} 52V43Q${x+2} 39 ${x+4} 43V52Z"/>`).join('')}<rect x="4" y="38" width="52" height="1.5" opacity=".6"/></g>`,
+rs:(i,c)=>`<g fill="${i}"><path d="M0 56H60V48Q45 44 30 48Q15 52 0 48Z" opacity=".5"/><rect x="6" y="26" width="48" height="22"/>${[6,16,26,36,46].map(x=>`<rect x="${x}" y="20" width="6" height="7"/>`).join('')}<rect x="22" y="12" width="16" height="16"/>${[22,28,34].map(x=>`<rect x="${x}" y="7" width="4" height="6"/>`).join('')}</g><path d="M26 48V38Q30 33 34 38V48Z" fill="${c}"/>`,
+al:(i,c)=>`<g fill="${i}"><path d="M0 56L60 30V56Z" opacity=".35"/>${[[4,44,16],[18,38,16],[32,32,16],[44,24,14],[10,30,14],[26,22,14],[40,14,14]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="10"/>`).join('')}</g><g fill="${c}">${[[4,44,16],[18,38,16],[32,32,16],[44,24,14],[10,30,14],[26,22,14],[40,14,14]].map(([x,y,w])=>[0,1,2].map(j=>`<rect x="${x+2+j*w/3.2}" y="${y+3}" width="2.6" height="4"/>`).join('')).join('')}</g>`,
+ba:(i,c)=>`<g fill="${i}"><rect x="0" y="22" width="10" height="34"/><rect x="50" y="22" width="10" height="34"/><rect x="2" y="14" width="6" height="8"/><rect x="52" y="14" width="6" height="8"/><path d="M8 40Q30 4 52 40V36Q30 0 8 36Z"/><path d="M8 40Q30 8 52 40Z" opacity=".25"/></g><path d="M0 52Q15 48 30 52T60 52V56H0Z" fill="${i}" opacity=".6"/>`,
+mk:(i,c)=>`<g fill="${i}"><path d="M0 44Q30 38 60 44V56H0Z" opacity=".5"/><path d="M14 44V30L22 24L30 30V44Z"/><path d="M20 24Q22 16 24 24Z"/><path d="M34 44L40 22L44 30L50 18L56 44Z" opacity=".8"/></g><g fill="${c}"><rect x="20" y="34" width="4" height="10"/><path d="M0 50Q15 47 30 50T60 50V51Q45 48 30 51T0 51Z"/></g>`,
+lt:(i,c)=>`<g fill="${i}"><path d="M0 48Q30 42 60 48V56H0Z" opacity=".45"/><rect x="8" y="26" width="44" height="20"/><rect x="24" y="10" width="12" height="36"/><path d="M22 10L30 2L38 10Z"/><path d="M6 26L12 20L18 26Z"/><path d="M42 26L48 20L54 26Z"/></g><g fill="${c}"><rect x="28" y="16" width="4" height="7" rx="2"/><rect x="12" y="32" width="4" height="6"/><rect x="44" y="32" width="4" height="6"/><path d="M26 46V38Q30 34 34 38V46Z"/></g>`,
+lv:(i,c)=>`<g fill="${i}"><rect x="8" y="30" width="44" height="26"/><path d="M8 30L14 22H20L26 12H34L40 22H46L52 30Z"/><rect x="29" y="4" width="2" height="8"/></g><g fill="${c}">${[12,22,34,44].map(x=>`<rect x="${x}" y="36" width="4" height="7"/><rect x="${x}" y="46" width="4" height="7"/>`).join('')}<rect x="27" y="18" width="6" height="6" rx="3"/><rect x="27" y="44" width="6" height="12"/></g>`,
+lu:(i,c)=>`<g fill="${i}"><path d="M0 56V30Q8 24 14 30L20 20Q30 14 36 22L46 18Q56 22 60 30V56Z"/><rect x="38" y="6" width="8" height="14"/><path d="M36 6H48L42 0Z"/></g><g fill="${c}">${[[8,40],[18,34],[28,38],[40,32],[50,40],[14,48],[34,48],[46,50]].map(([x,y])=>`<path d="M${x} ${y+5}V${y+1}Q${x+2} ${y-1} ${x+4} ${y+1}V${y+5}Z"/>`).join('')}</g>`,
+mc:(i,c)=>`<g fill="${i}"><rect x="4" y="28" width="52" height="26"/><rect x="2" y="24" width="56" height="4"/><rect x="24" y="16" width="12" height="12"/><path d="M22 16L30 8L38 16Z"/>${[4,12,20,32,40,48].map(x=>`<rect x="${x}" y="20" width="4" height="4"/>`).join('')}</g><g fill="${c}">${[8,16,40,48].map(x=>`<rect x="${x}" y="34" width="4" height="7"/><rect x="${x}" y="44" width="4" height="7"/>`).join('')}<path d="M24 54V42Q30 36 36 42V54Z"/></g>`,
+sm:(i,c)=>`<g fill="${i}"><path d="M0 56L12 30L24 38L36 22L48 34L60 26V56Z"/>${[[12,30],[36,22],[56,26]].map(([x,y])=>`<rect x="${x-3}" y="${y-16}" width="6" height="16"/><path d="M${x-4} ${y-16}L${x} ${y-22}L${x+4} ${y-16}Z"/>`).join('')}</g><g fill="${c}">${[[12,30],[36,22],[56,26]].map(([x,y])=>`<rect x="${x-1}" y="${y-12}" width="2" height="4"/>`).join('')}</g>`,
+ad:(i,c)=>`<g fill="${i}"><path d="M0 56L16 20L28 36L42 14L60 44V56Z" opacity=".45"/><rect x="24" y="16" width="12" height="40"/><path d="M22 16L30 8L38 16Z"/><rect x="10" y="40" width="40" height="16"/></g><g fill="${c}">${[20,30,40].map(y=>`<path d="M26 ${y+5}V${y+1}Q28 ${y-1} 30 ${y+1}V${y+5}Z"/><path d="M30 ${y+5}V${y+1}Q32 ${y-1} 34 ${y+1}V${y+5}Z"/>`).join('')}<path d="M26 56V50Q30 46 34 50V56Z"/></g>`,
+cy:(i,c)=>`<g fill="${i}"><path d="M0 46Q15 42 30 46T60 46V56H0Z" opacity=".55"/><path d="M12 48Q10 26 22 20Q34 16 38 30Q42 40 40 48Z"/><path d="M42 48Q44 38 50 38Q56 40 54 48Z"/><circle cx="48" cy="12" r="5"/></g><path d="M0 52Q15 49 30 52T60 52" stroke="${c}" stroke-width="1.4" fill="none"/>`,
+ge:(i,c)=>`<g fill="${i}"><path d="M0 56L20 18L28 26L36 8L60 44V56Z" opacity=".35"/><path d="M36 8L31 18L41 18Z" opacity=".6"/><path d="M8 56L16 46L52 46L56 56Z" opacity=".7"/><rect x="18" y="34" width="20" height="12"/><path d="M16 34L28 28L40 34Z"/><rect x="42" y="30" width="6" height="16"/><path d="M41 30L45 24L49 30Z"/><path d="M24 28V22Q28 16 32 22V28Z"/><path d="M23 22L28 16L33 22Z"/></g><g fill="${c}"><rect x="26" y="38" width="4" height="8"/><rect x="44" y="34" width="2" height="4"/></g>`,
+am:(i,c)=>`<g fill="${i}"><path d="M0 56V20L14 28L26 14L40 26L60 18V56Z" opacity=".45"/><rect x="14" y="30" width="30" height="26"/><path d="M12 30L29 22L46 30Z"/><rect x="22" y="14" width="14" height="10"/><path d="M20 14L29 6L38 14Z"/></g><g fill="${c}"><path d="M24 56V46Q29 40 34 46V56Z"/><rect x="27" y="16" width="4" height="6"/><rect x="18" y="36" width="3" height="6"/><rect x="37" y="36" width="3" height="6"/></g>`,
+uz:(i,c)=>`<g fill="${i}"><rect x="18" y="20" width="24" height="34"/><rect x="2" y="30" width="14" height="24"/><rect x="44" y="30" width="14" height="24"/><rect x="14" y="10" width="4" height="44"/><rect x="42" y="10" width="4" height="44"/><circle cx="16" cy="9" r="2.6"/><circle cx="44" cy="9" r="2.6"/><path d="M48 30Q48 18 51 18Q54 18 54 30Z"/><path d="M6 30Q6 18 9 18Q12 18 12 30Z"/></g><g fill="${c}"><path d="M23 54V32Q30 22 37 32V54Z"/><path d="M5 54V40Q9 34 13 40V54Z"/><path d="M47 54V40Q51 34 55 40V54Z"/><rect x="18" y="24" width="24" height="2"/></g>`,
+mn:(i,c)=>`<g fill="${i}"><path d="M0 56V46Q30 42 60 46V56Z" opacity=".5"/><path d="M8 46V34L30 22L52 34V46Z"/><path d="M6 34L30 18L54 34Z"/><circle cx="30" cy="18" r="3"/></g><g fill="${c}"><rect x="25" y="34" width="10" height="12"/><rect x="8" y="38" width="44" height="1.6"/></g><g fill="${i}"><circle cx="48" cy="10" r="4"/></g>`,
+pk:(i,c)=>`<g fill="${i}"><rect x="10" y="32" width="40" height="22"/><path d="M20 32Q20 16 30 14Q40 16 40 32Z"/><path d="M11 32Q11 24 16 22Q21 24 21 32Z"/><path d="M39 32Q39 24 44 22Q49 24 49 32Z"/><rect x="2" y="12" width="5" height="42"/><rect x="53" y="12" width="5" height="42"/><path d="M1 12L4.5 6L8 12Z"/><path d="M52 12L55.5 6L59 12Z"/><rect x="29" y="8" width="2" height="7"/></g><g fill="${c}"><path d="M24 54V42Q30 34 36 42V54Z"/><rect x="13" y="40" width="5" height="8"/><rect x="42" y="40" width="5" height="8"/></g>`,
+bt:(i,c)=>`<g fill="${i}"><path d="M30 0H60V56H44Q40 40 46 26Q36 18 30 0Z" opacity=".45"/><rect x="4" y="30" width="30" height="14"/><path d="M2 30L19 24L36 30Z"/><rect x="14" y="16" width="16" height="10"/><path d="M12 16L22 10L32 16Z"/><path d="M0 56Q10 48 24 52Q32 56 40 50V56Z" opacity=".55"/></g><g fill="${c}">${[8,16,24].map(x=>`<rect x="${x}" y="34" width="4" height="5"/>`).join('')}<rect x="18" y="19" width="3" height="4"/><rect x="24" y="19" width="3" height="4"/></g>`,
+mv:(i,c)=>`<g fill="${i}"><path d="M0 46Q15 42 30 46T60 46V56H0Z" opacity=".5"/><ellipse cx="22" cy="44" rx="16" ry="4"/><path d="M22 42Q20 26 26 14" stroke="${i}" stroke-width="2.6" fill="none"/><path d="M26 14Q16 10 10 16Q18 13 26 14Q22 6 14 4Q24 6 26 14Q32 4 40 6Q32 9 26 14Q36 12 40 20Q32 14 26 14Z"/>${[38,44,50].map(x=>`<rect x="${x}" y="34" width="4" height="8"/><path d="M${x-1} 34L${x+2} 30L${x+5} 34Z"/>`).join('')}<rect x="36" y="42" width="18" height="2"/></g>`,
+tw:(i,c)=>`<g fill="${i}"><path d="M0 56L14 42L24 48L60 30V56Z" opacity=".35"/>${[0,1,2,3,4,5,6,7].map(j=>`<path d="M${21+j*.3} ${50-j*5.4}H${39-j*.3}L${37-j*.3} ${45-j*5.4}H${23+j*.3}Z"/>`).join('')}<rect x="27" y="50" width="6" height="6"/><rect x="29" y="2" width="2" height="7"/></g><g fill="${c}">${[0,1,2,3,4,5,6,7].map(j=>`<rect x="${25+j*.2}" y="${46.5-j*5.4}" width="${10-j*.4}" height="1"/>`).join('')}</g>`,
+ir:(i,c)=>`<g fill="${i}"><rect x="0" y="50" width="60" height="6"/>${[6,18,30,42,54].map(x=>`<rect x="${x-2.5}" y="18" width="5" height="32"/><path d="M${x-6} 18H${x+6}L${x+4} 12H${x-4}Z"/>`).join('')}<rect x="0" y="46" width="60" height="4" opacity=".7"/></g><g fill="${c}">${[6,18,30,42,54].map(x=>`<rect x="${x-.6}" y="22" width="1.2" height="24"/>`).join('')}</g>`,
+il:(i,c)=>`<g fill="${i}"><path d="M0 56V34L10 30L18 24H44L52 30L60 34V56Z"/><path d="M0 48Q30 44 60 48V56H0Z" opacity=".6"/><rect x="22" y="18" width="14" height="6"/></g><g fill="${c}"><rect x="20" y="26" width="22" height="2"/><path d="M40 30L58 56H54L38 32Z" opacity=".6"/><rect x="25" y="20" width="2" height="3"/><rect x="31" y="20" width="2" height="3"/></g>`,
+lb:(i,c)=>`<g fill="${i}"><rect x="0" y="50" width="60" height="6"/><path d="M6 50L10 44H50L54 50Z"/>${[12,22,32,42].map(x=>`<rect x="${x}" y="18" width="6" height="26"/>`).join('')}<rect x="8" y="12" width="44" height="6"/><path d="M8 12L30 4L52 12Z"/></g><g fill="${c}">${[12,22,32,42].map(x=>`<rect x="${x+2.4}" y="20" width="1.2" height="22"/>`).join('')}</g>`,
+om:(i,c)=>`<g fill="${i}"><rect x="6" y="34" width="48" height="20"/><path d="M16 34Q16 16 30 14Q44 16 44 34Z"/><rect x="29" y="6" width="2" height="9"/><circle cx="30" cy="6" r="2"/><rect x="0" y="10" width="5" height="44"/><rect x="55" y="10" width="5" height="44"/><path d="M-1 10L2.5 3L6 10Z"/><path d="M54 10L57.5 3L61 10Z"/></g><g fill="${c}">${[10,18,36,44].map(x=>`<path d="M${x} 52V42Q${x+3} 37 ${x+6} 42V52Z"/>`).join('')}<path d="M25 52V40Q30 33 35 40V52Z"/><rect x="16" y="24" width="28" height="1.4" opacity=".6"/></g>`,
+sa:(i,c)=>`<g fill="${i}"><path d="M0 56V22Q4 10 16 8Q24 4 36 6Q52 8 58 20L60 56Z"/></g><g fill="${c}"><rect x="18" y="24" width="24" height="32"/><path d="M14 24H46L42 18H18Z"/><rect x="16" y="20" width="28" height="2"/></g><g fill="${i}"><rect x="24" y="36" width="12" height="20"/><path d="M22 30L30 26L38 30Z"/><rect x="21" y="30" width="18" height="3"/></g>`,
+qa:(i,c)=>`<g fill="${i}"><path d="M0 50Q30 46 60 50V56H0Z" opacity=".5"/><path d="M14 48V20L30 8L46 20V48Z"/><path d="M20 20H40L30 12Z" opacity=".5"/><rect x="18" y="26" width="24" height="3"/></g><g fill="${c}"><path d="M24 48V36Q30 30 36 36V48Z"/><rect x="28" y="16" width="4" height="7" rx="2"/><rect x="16" y="33" width="4" height="6" rx="2"/><rect x="40" y="33" width="4" height="6" rx="2"/></g>`,
+ke:(i,c)=>`<g fill="${i}"><path d="M0 50Q30 46 60 50V56H0Z" opacity=".55"/><rect x="6" y="28" width="22" height="22"/><rect x="30" y="20" width="24" height="30"/><rect x="4" y="26" width="26" height="3"/><rect x="28" y="18" width="28" height="3"/></g><g fill="${c}"><path d="M12 50V40Q17 34 22 40V50Z"/>${[34,40,46].map(x=>`<rect x="${x}" y="26" width="4" height="8"/><rect x="${x}" y="38" width="4" height="8"/>`).join('')}</g>`,
+tz:(i,c)=>`<g fill="${i}"><path d="M0 56L22 18Q30 12 38 18L60 56Z"/><path d="M0 56Q30 46 60 56Z" opacity=".55"/></g><g fill="${c}"><path d="M22 18Q30 12 38 18L34 24L30 20L26 24Z"/></g><g fill="${i}"><rect x="46" y="40" width="2" height="16"/><path d="M38 42Q47 34 56 42Z"/></g>`,
+et:(i,c)=>`<g fill="${i}"><rect x="0" y="0" width="60" height="56" opacity=".3"/><rect x="10" y="10" width="40" height="46" fill="${c}"/><path d="M14 14H46V26H34V46H26V26H14Z"/></g><g fill="${c}"><rect x="18" y="18" width="3" height="4"/><rect x="39" y="18" width="3" height="4"/><rect x="28" y="30" width="4" height="6"/></g>`,
+tn:(i,c)=>`<g fill="${i}"><path d="M2 56V20Q30 6 58 20V56Z"/></g><g fill="${c}">${[[24,8],[36,10],[46,12]].map(([y,n])=>Array.from({length:n},(_,j)=>{const w=52/n;return `<path d="M${4+j*w+1} ${y+8}V${y+3}Q${4+j*w+w/2} ${y} ${4+j*w+w-1} ${y+3}V${y+8}Z"/>`}).join('')).join('')}</g>`,
+sn:(i,c)=>`<g fill="${i}"><path d="M0 48Q30 44 60 48V56H0Z" opacity=".55"/><rect x="8" y="22" width="44" height="26"/><path d="M8 22L30 14L52 22Z"/><path d="M14 48V36Q30 26 46 36V48Z" opacity=".6"/></g><g fill="${c}"><rect x="26" y="34" width="8" height="14"/><rect x="12" y="26" width="4" height="5"/><rect x="44" y="26" width="4" height="5"/><rect x="20" y="26" width="4" height="5"/><rect x="36" y="26" width="4" height="5"/></g>`,
+na:(i,c)=>`<g fill="${i}"><path d="M0 50L18 12L36 50Z"/><path d="M24 50L44 20L60 50Z" opacity=".75"/><rect x="0" y="50" width="60" height="6" opacity=".5"/><path d="M18 12L36 50H26Z" fill="${c}" opacity=".35"/></g><g stroke="${i}" stroke-width="1.6" fill="none"><path d="M12 54V46M12 48L8 44M12 47L16 42"/></g>`,
+mg:(i,c)=>`<g fill="${i}"><rect x="0" y="52" width="60" height="4" opacity=".5"/>${[[10,1],[30,1.25],[50,1]].map(([x,s])=>`<rect x="${x-3*s}" y="${52-30*s}" width="${6*s}" height="${30*s}"/><path d="M${x-9*s} ${52-30*s}Q${x} ${52-40*s} ${x+9*s} ${52-30*s}Z"/>`).join('')}</g><g fill="${c}"><rect x="28.5" y="20" width="1" height="30" opacity=".5"/></g>`,
+zw:(i,c)=>`<g fill="${i}"><path d="M2 56V30Q30 18 58 30V56Z"/><rect x="40" y="10" width="8" height="22"/><path d="M38 10Q44 4 50 10Z"/></g><g fill="${c}">${[34,40,46,52].map(y=>`<rect x="4" y="${y}" width="52" height="1.2" opacity=".6"/>`).join('')}<path d="M24 56V44Q28 40 32 44V56Z"/></g>`,
+gh:(i,c)=>`<g fill="${i}"><path d="M0 48Q30 44 60 48V56H0Z" opacity=".55"/><rect x="4" y="24" width="52" height="24"/>${[4,14,24,34,44,52].map(x=>`<rect x="${x}" y="18" width="4" height="6"/>`).join('')}<rect x="36" y="10" width="14" height="14"/>${[36,42,48].map(x=>`<rect x="${x}" y="6" width="2.5" height="4"/>`).join('')}</g><g fill="${c}"><path d="M14 48V38Q19 32 24 38V48Z"/><rect x="40" y="14" width="6" height="6"/>${[30,38,46].map(x=>`<rect x="${x}" y="30" width="3" height="5"/>`).join('')}</g>`,
+co:(i,c)=>`<g fill="${i}"><path d="M0 50Q30 46 60 50V56H0Z" opacity=".5"/><rect x="0" y="34" width="60" height="16"/>${[0,10,20,30,40,50].map(x=>`<rect x="${x}" y="30" width="6" height="4"/>`).join('')}<rect x="38" y="14" width="10" height="20"/><path d="M36 14L43 6L50 14Z"/><rect x="12" y="20" width="14" height="14"/><path d="M10 20L19 12L28 20Z"/></g><g fill="${c}"><path d="M24 50V42Q30 36 36 42V50Z"/><rect x="41" y="18" width="4" height="6" rx="2"/><rect x="17" y="24" width="4" height="5"/></g>`,
+cu:(i,c)=>`<g fill="${i}"><rect x="4" y="38" width="52" height="16"/><rect x="18" y="26" width="24" height="12"/><path d="M20 26Q20 8 30 6Q40 8 40 26Z"/><rect x="29" y="0" width="2" height="7"/><rect x="2" y="36" width="56" height="3"/></g><g fill="${c}">${[22,27,32,37].map(x=>`<rect x="${x}" y="28" width="2" height="9"/>`).join('')}${[8,14,42,48].map(x=>`<rect x="${x}" y="42" width="3" height="8"/>`).join('')}<rect x="26" y="42" width="8" height="12"/></g>`,
+ec:(i,c)=>`<g fill="${i}"><path d="M0 46Q30 42 60 46V56H0Z" opacity=".55"/><path d="M4 46Q6 34 18 32Q28 30 34 36L40 34Q46 34 44 40L36 42Q30 46 20 46Z"/><path d="M12 32Q16 22 26 24Q30 26 28 32Z"/><path d="M42 34L50 26Q54 24 54 28L46 36Z"/></g><g fill="${c}"><circle cx="50" cy="27" r="1.2"/><path d="M14 36Q20 34 26 36" stroke="${c}" stroke-width="1" fill="none"/></g>`,
+bo:(i,c)=>`<g fill="${i}"><path d="M0 34L12 18L22 28L34 12L48 26L60 20V34Z" opacity=".55"/><rect x="0" y="34" width="60" height="22"/></g><g fill="${c}">${[[6,40],[20,46],[36,40],[48,48],[12,52],[30,52]].map(([x,y])=>`<path d="M${x} ${y}L${x+8} ${y-2}L${x+12} ${y+2}L${x+4} ${y+3}Z" opacity=".55"/>`).join('')}</g><g fill="${i}"><path d="M0 34L12 18L22 28L34 12L48 26L60 20" fill="none"/></g>`,
+uy:(i,c)=>`<g fill="${i}"><path d="M0 50Q30 46 60 50V56H0Z" opacity=".5"/><rect x="22" y="10" width="16" height="40"/><path d="M20 10H40L36 4H24Z"/><rect x="2" y="34" width="16" height="16"/><rect x="42" y="38" width="16" height="12"/></g><g fill="${c}"><rect x="26" y="14" width="8" height="8"/><circle cx="30" cy="30" r="2.5"/><rect x="6" y="40" width="4" height="6"/><rect x="46" y="42" width="4" height="5"/></g>`,
+cr:(i,c)=>`<g fill="${i}"><rect x="0" y="50" width="60" height="6" opacity=".5"/><circle cx="18" cy="34" r="16"/><circle cx="44" cy="42" r="9"/><circle cx="54" cy="47" r="4"/></g><g fill="${c}"><path d="M8 28Q12 22 18 22" stroke="${c}" stroke-width="1.6" fill="none" opacity=".6"/><path d="M40 37Q42 35 44 35" stroke="${c}" stroke-width="1.2" fill="none" opacity=".6"/></g>`,
+pa:(i,c)=>`<g fill="${i}"><rect x="0" y="0" width="12" height="56"/><rect x="48" y="0" width="12" height="56"/><rect x="12" y="44" width="36" height="12" opacity=".5"/><path d="M14 44V32H46V44Z" opacity=".8"/><path d="M16 32V24H40L44 32Z"/><rect x="34" y="16" width="4" height="8"/></g><g fill="${c}">${[18,24,30].map(x=>`<rect x="${x}" y="26" width="4" height="3"/>`).join('')}<rect x="12" y="20" width="2" height="24"/><rect x="46" y="20" width="2" height="24"/></g>`,
+gt:(i,c)=>`<g fill="${i}"><path d="M0 56V48Q10 44 20 48Q30 44 40 48Q50 44 60 48V56Z" opacity=".55"/><path d="M14 48L20 14H40L46 48Z"/><rect x="22" y="4" width="16" height="10"/></g><g fill="${c}">${[22,30,38].map(y=>`<rect x="14" y="${y}" width="32" height="1.6"/>`).join('')}<rect x="27" y="7" width="6" height="5"/><rect x="27" y="38" width="6" height="10"/></g>`,
+do:(i,c)=>`<g fill="${i}"><rect x="4" y="20" width="52" height="34"/><path d="M4 20L18 10H42L56 20Z"/><rect x="26" y="4" width="8" height="8"/></g><g fill="${c}"><path d="M22 54V36Q30 28 38 36V54Z"/><path d="M8 54V40Q12 36 16 40V54Z"/><path d="M44 54V40Q48 36 52 40V54Z"/><rect x="4" y="24" width="52" height="1.6"/><circle cx="30" cy="16" r="3"/></g>`,
+jm:(i,c)=>`<g fill="${i}"><path d="M0 46Q15 42 30 46T60 46V56H0Z" opacity=".55"/><path d="M18 44L30 30L42 44Z"/><rect x="29" y="8" width="2" height="22"/><path d="M31 8Q44 12 31 26Z"/><path d="M29 10Q20 14 29 24Z" opacity=".7"/><rect x="14" y="42" width="32" height="4"/></g><g fill="${c}"><circle cx="24" cy="42" r="1.5"/><circle cx="36" cy="42" r="1.5"/></g>`,
+ws:(i,c)=>`<g fill="${i}"><path d="M0 56V48Q30 44 60 48V56Z" opacity=".5"/><rect x="6" y="28" width="48" height="20"/><path d="M2 28L30 14L58 28Z"/><rect x="0" y="26" width="60" height="3"/></g><g fill="${c}">${[10,18,26,34,42].map(x=>`<rect x="${x}" y="32" width="5" height="7"/>`).join('')}<rect x="47" y="32" width="5" height="16"/><rect x="6" y="40" width="40" height="1.6"/></g>`,
+pg:(i,c)=>`<g fill="${i}"><path d="M0 56V48Q30 44 60 48V56Z" opacity=".5"/><path d="M10 48V30H50V48Z"/><path d="M6 30Q30 -2 54 30Z"/><rect x="28" y="6" width="4" height="4"/></g><g fill="${c}"><path d="M24 48V38Q30 32 36 38V48Z"/><path d="M14 26L30 12L46 26" stroke="${c}" stroke-width="1.2" fill="none" opacity=".6"/><rect x="14" y="34" width="4" height="8"/><rect x="42" y="34" width="4" height="8"/></g>`,
+vu:(i,c)=>`<g fill="${i}"><path d="M0 56V50Q30 46 60 50V56Z" opacity=".55"/><path d="M18 50L24 6H30L36 50H32L28 14H26L22 50Z"/>${[14,22,30,38].map(y=>`<rect x="${20+(50-y)*.06}" y="${y}" width="${14-(50-y)*.12}" height="1.6"/>`).join('')}<rect x="22" y="4" width="10" height="3"/></g><path d="M32 6Q44 8 46 22Q46 30 44 40" stroke="${i}" stroke-width="1.4" fill="none"/><circle cx="44" cy="42" r="2.4" fill="${i}"/>`,
+to:(i,c)=>`<g fill="${i}"><path d="M0 56V50Q30 46 60 50V56Z" opacity=".55"/><rect x="10" y="20" width="12" height="32"/><rect x="38" y="20" width="12" height="32"/><rect x="6" y="12" width="48" height="8"/></g><g fill="${c}"><rect x="12" y="24" width="1.2" height="24" opacity=".5"/><rect x="40" y="24" width="1.2" height="24" opacity=".5"/><rect x="8" y="14" width="44" height="1" opacity=".5"/></g>`
 };
 const ink='#fff8ec';
-// sello con borde dentado; hole = color del fondo donde se apoya
-function stamp(k,hole){const c=WK[k];return `<svg viewBox="0 0 100 120" role="img" aria-label="Sello de ${c.n}: ${c.m}"><rect x="4" y="4" width="92" height="112" fill="${ink}"/><rect x="4" y="4" width="92" height="112" fill="none" stroke="${hole||'var(--card)'}" stroke-width="7" stroke-dasharray="0 8.6" stroke-linecap="round"/><rect x="12" y="12" width="76" height="96" rx="2" fill="${c.c}"/><g transform="translate(20 20)">${ICON[k](ink,c.c)}</g><text x="50" y="96" text-anchor="middle" fill="${ink}" font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="${(c.s||c.n).length>10?12:15}"${(c.s||c.n).length>6?' textLength="66" lengthAdjust="spacingAndGlyphs"':''}>${(c.s||c.n).toUpperCase()}</text><rect x="12" y="12" width="76" height="96" rx="2" fill="none" stroke="${ink}" stroke-width="1" opacity=".5"/></svg>`}
+const hsh=s=>{let x=2166136261;for(const ch of String(s))x=Math.imul(x^ch.charCodeAt(0),16777619);return x>>>0};
+// sello de entrada entintado, como los de los pasos fronterizos: cada país tiene su forma, su giro y su tinta
+function stamp(k){const c=WK[k],x=hsh(k),f=x%4,rot=(x>>>4)%15-7,col=c.c,lab=(c.s||c.n).toUpperCase(),code=k.toUpperCase();
+  const fit=(n,w)=>lab.length>n?` textLength="${w}" lengthAdjust="spacingAndGlyphs"`:'';
+  const T=(y,sz,txt,extra='')=>`<text x="60" y="${y}" text-anchor="middle" font-size="${sz}"${extra}>${txt}</text>`;
+  const pic=(tx,ty,s)=>`<g transform="translate(${tx} ${ty}) scale(${s})"><rect width="60" height="60" fill="${col}" mask="url(#tvm-${k})"/></g>`;
+  let b;
+  if(f===0)b=`<circle cx="60" cy="60" r="55" stroke-width="3.6"/><circle cx="60" cy="60" r="43" stroke-width="1.4"/>
+    <text font-size="12.5" letter-spacing="1"><textPath href="#tvTop" startOffset="50%" text-anchor="middle"${fit(13,128)}>${lab}</textPath></text>
+    <text font-size="9" letter-spacing="2"><textPath href="#tvBot" startOffset="50%" text-anchor="middle">ENTRADA · ${code}</textPath></text>
+    <circle cx="10" cy="60" r="1.8" stroke="none"/><circle cx="110" cy="60" r="1.8" stroke="none"/>${pic(33,33,.9)}`;
+  else if(f===1)b=`<rect x="7" y="13" width="106" height="94" rx="7" stroke-width="3.6"/><rect x="13" y="19" width="94" height="82" rx="3" stroke-width="1.2"/>
+    ${T(34,12.5,lab,fit(11,84))}<path d="M20 39H100" stroke-width="1"/>${pic(35,42,.83)}${T(97,8,'ENTRADA · '+code,' letter-spacing="1.5"')}`;
+  else if(f===2)b=`<ellipse cx="60" cy="60" rx="55" ry="46" stroke-width="3.6"/><ellipse cx="60" cy="60" rx="48" ry="39" stroke-width="1.2"/>
+    ${T(36,8,'ENTRADA · '+code,' letter-spacing="1"')}${pic(40.5,40,.64)}${T(88,11.5,lab,fit(9,62))}`;
+  else b=`<path d="M38 6H82L114 38V82L82 114H38L6 82V38Z" stroke-width="3.6"/><path d="M41 13H79L107 41V79L79 107H41L13 79V41Z" stroke-width="1.2"/>
+    ${T(31,8,'ENTRADA · '+code,' letter-spacing="1"')}${pic(34.5,34,.85)}${T(97,12,lab,fit(10,70))}`;
+  return `<svg viewBox="0 0 120 120" role="img" aria-label="Sello de ${c.n}: ${c.m}"><defs><mask id="tvm-${k}">${ICON[k]('#fff','#000')}</mask></defs><g transform="rotate(${rot} 60 60)" filter="url(#tvInk)" fill="none" stroke="${col}" opacity=".92"><g fill="${col}" stroke="none" font-family="Barlow Condensed,sans-serif" font-weight="700">${b.replace(/<(circle|rect|ellipse|path) ([^>]*stroke-width)/g,(m,t,r)=>`<${t} fill="none" stroke="${col}" ${r}`)}</g></g></svg>`}
 
 const $=s=>document.querySelector(s);
 const stage=$('#stage');
@@ -567,13 +895,21 @@ stage.addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b
   const fall=()=>{const i=document.createElement('input');i.type='text';i.readOnly=true;i.value=link();i.style.width='100%';i.setAttribute('aria-label','Enlace de la partida');b.replaceWith(i);i.select()};
   try{navigator.clipboard.writeText(link()).then(done,fall)}catch(err){fall()}});
 
+const mrz=s=>(s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z]+/g,'<')+'<'.repeat(44)).slice(0,44);
 function pass(i){const el=$('#p'+i);if(!G){el.innerHTML='';el.className='pp';return}
-  const won=stamps(i),t=active()===i&&!R;el.className='pp'+(t?' on':'');
-  el.innerHTML=`<div class="lab"><span>Pasaporte${me===i?' · tú':''}</span>${t?'<span class="tag">Le toca</span>':''}</div><h2>${esc(nm(i))}</h2><div class="sc"><b>${won.length}</b>${won.length===1?'sello':'sellos'}</div>
-  <div class="slots">${G.order.map((_,j)=>won[j]?`<div class="won">${stamp(won[j])}</div>`:'<div class="slot"></div>').join('')}</div>`}
+  const won=stamps(i),t=active()===i&&!R,name=nm(i),no='TV'+String(hsh(G.gid+i)%1e7).padStart(7,'0');
+  el.className='pp'+(t?' on':'');
+  el.innerHTML=`<div class="cover"><svg class="crest" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="20" cy="20" rx="7.5" ry="17" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 20H37M6 11H34M6 29H34" stroke="currentColor" stroke-width="1.6"/></svg><div class="ct"><b>Pasaporte</b><small>Trivial viajero · Passport</small></div>${t?'<span class="tag">Le toca</span>':''}</div>
+  <div class="page pdata"><div class="photo" aria-hidden="true">${esc(name.trim().charAt(0).toUpperCase()||'?')}</div><div class="fields">
+    <small>Nombre / Name${me===i?' · tú':''}</small><h2>${esc(name)}</h2>
+    <small>Pasaporte nº</small><span class="no">${no}</span>
+    <div class="sc"><b>${won.length}</b>${won.length===1?'sello':'sellos'}</div></div>
+    <p class="mrz" aria-hidden="true">${esc('P<TRV'+mrz(name))}<br>${esc((no+'<<'+String(won.length).padStart(2,'0')+'<'+G.order.length+'<'.repeat(44)).slice(0,44))}</p></div>
+  <div class="page visas"><div class="vh"><span>Visados · Visas</span><span>${won.length}/${G.order.length}</span></div>
+  <div class="slots">${G.order.map((_,j)=>won[j]?`<div class="won">${stamp(won[j])}</div>`:`<div class="slot"><span>${j+1}</span></div>`).join('')}</div></div>`}
 
 function meBox(){const b=$('#meBox');if(!G){b.innerHTML='';return}
-  b.innerHTML='<span style="color:#cfd8ff;font-size:14px">Soy:</span>'+[0,1].map(i=>`<button type="button" class="ghost${me===i?' sel':''}" data-me="${i}">${esc(G.names[i])}</button>`).join('')+`<button type="button" class="ghost${me==='both'?' sel':''}" data-me="both">Los dos</button>`;
+  b.innerHTML='<span style="color:var(--onbg);font-size:14px">Soy:</span>'+[0,1].map(i=>`<button type="button" class="ghost${me===i?' sel':''}" data-me="${i}">${esc(G.names[i])}</button>`).join('')+`<button type="button" class="ghost${me==='both'?' sel':''}" data-me="both">Los dos</button>`;
   b.querySelectorAll('[data-me]').forEach(x=>x.onclick=()=>setMe(x.dataset.me==='both'?'both':+x.dataset.me))}
 const setMe=v=>{me=v;ls.set('tvl-me-'+G.gid,me);R=null;render()};
 
@@ -654,7 +990,7 @@ function start(names,n,who){const ks=shuffle(W.map(c=>c.k)).slice(0,n),pick={};k
 function setup(){const o=G||{names:(ls.get('tv-conf')||{}).names||['Jugador 1','Jugador 2'],order:{length:20}};
   stage.innerHTML=`<h2 class="who" style="text-align:left">Preparad los pasaportes</h2><p class="sub" style="text-align:left">El viaje pasa por varios países. En cada uno, los dos respondéis las mismas 3 preguntas, cada uno desde su móvil. Quien acierte más se lleva el sello del país. Al final, gana quien tenga más sellos.</p>
   <form id="f" style="margin-top:18px"><div class="two"><label for="n0">Tu nombre<input type="text" id="n0" maxlength="20" value="${esc(o.names[0])}"></label><label for="n1">Tu rival<input type="text" id="n1" maxlength="20" value="${esc(o.names[1])}"></label></div>
-  <label for="nc">Duración del viaje<select id="nc">${[10,15,20,30,40,W.length].map(n=>`<option value="${n}"${n==([10,15,20,30,40,W.length].includes(o.order.length)?o.order.length:20)?' selected':''}>${n===W.length?'Todos los países ('+n+')':n+' países'}</option>`).join('')}</select></label>
+  <label for="nc">Duración del viaje<select id="nc">${[10,15,20,30,40,60,80,W.length].map(n=>`<option value="${n}"${n==([10,15,20,30,40,60,80,W.length].includes(o.order.length)?o.order.length:20)?' selected':''}>${n===W.length?'Todos los países ('+n+')':n+' países'}</option>`).join('')}</select></label>
   <ul class="rules"><li>Nadie necesita cuenta: la partida va dentro del enlace que os mandáis por WhatsApp.</li><li>Sin límite de tiempo: piensa lo que quieras.</li><li>No verás las respuestas de tu rival hasta que los dos terminéis el país.</li><li>Si empatáis en un país, hay una pregunta de desempate. Si seguís empatados, sello para los dos.</li><li>Si al final empatáis a sellos, gana quien tenga más aciertos.</li></ul>
   <div class="row" style="margin-top:0"><button class="btn" type="submit">Empezar el viaje</button>${G?'<button class="btn alt" type="button" id="cancel">Volver</button>':''}</div></form>`;
   if(G)$('#cancel').onclick=render;
